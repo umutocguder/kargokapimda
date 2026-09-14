@@ -1,0 +1,23 @@
+{
+  "name": "kargokapimda",
+  "version": "1.0.0",
+  "description": "Kargo Kapımda — Kapında Dene E-Ticaret Ekosistemi (Backend, Web ve Native iOS)",
+  "private": true,
+  "scripts": {
+    "test": "npm --prefix backend test && npm --prefix web test && (cd ios && swift test)",
+    "test:backend": "npm --prefix backend test",
+    "test:web": "npm --prefix web test",
+    "test:ios": "cd ios && swift test",
+    "start:backend": "npm --prefix backend start",
+    "start:web": "npm --prefix web start"
+  },
+  "keywords": [
+    "kapinda-dene",
+    "try-before-you-buy",
+    "e-commerce",
+    "trendyol-concept",
+    "11hopem"
+  ],
+  "author": "11hopem <umutocgdr@gmail.com>",
+  "license": "Proprietary"
+}

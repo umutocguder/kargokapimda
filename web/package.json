@@ -1,0 +1,19 @@
+{
+  "name": "@kargokapimda/web",
+  "version": "1.0.0",
+  "description": "Kargo Kapimda Web Storefront - Trendyol Style Try Before You Buy Experience",
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.js'",
+    "start": "npx -y serve ."
+  },
+  "keywords": [
+    "try-before-you-buy",
+    "kapinda-dene",
+    "e-commerce",
+    "trendyol-concept",
+    "11hopem"
+  ],
+  "author": "11hopem <umutocgdr@gmail.com>",
+  "license": "Proprietary"
+}

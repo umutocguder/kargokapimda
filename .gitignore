@@ -1,0 +1,28 @@
+# Created by 11hopem (11 Hopem Software Ltd. Şti.)
+# Copyright (c) 2026 11hopem. All rights reserved.
+# Licensed under 11 Hopem Software Proprietary License.
+
+node_modules/
+dist/
+build/
+.next/
+out/
+.env
+.env*.local
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Xcode / Swift
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+*.xcworkspace/*
+!*.xcworkspace/contents.xcworkspacedata
+.build/
+DerivedData/
+*.xcuserstate
+
+# Vercel
+.vercel/

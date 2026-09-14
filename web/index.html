@@ -1,0 +1,942 @@
+<!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kargo Kapımda — Kapında Dene, Beğendiğini Al</title>
+  <meta name="description" content="Trendyol benzeri e-ticaret platformu: Almak istediğin kıyafet ve ayakkabıları kapına getirt, kurye beklerken 15 dakika dene, sadece beğendiğini al!">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .badge-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+  </style>
+</head>
+<body class="bg-[#f8f9fc] text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <aside aria-label="Duyuru" class="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 text-white text-xs font-semibold py-2 px-4 text-center tracking-wide flex items-center justify-center gap-2">
+    <span class="inline-block w-2 h-2 rounded-full bg-yellow-300 badge-pulse"></span>
+    <span>TÜRKİYE'DE İLK: Farklı bedenleri kapına getiriyoruz. 15 dakika aynada dene, sadece uyanı öde!</span>
+  </aside>
+
+  <!-- Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-xl bg-orange-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-orange-200">
+              K
+            </div>
+            <div>
+              <span class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-1.5">
+                Kargo<span class="text-orange-600">Kapımda</span>
+              </span>
+              <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400 block -mt-1">
+                Kapında Dene &bull; 11hopem
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="flex-1 max-w-xl mx-4 hidden md:block">
+          <div class="relative">
+            <input type="text" id="searchInput" placeholder="Marka, elbise, kaban, ayakkabı veya beden ara..." 
+                   class="w-full pl-11 pr-4 py-2.5 rounded-full border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-sm transition">
+            <svg class="w-5 h-5 text-slate-400 absolute left-4 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Active Session Quick Access -->
+          <button id="activeSessionNavBtn" class="hidden items-center gap-2 bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2 rounded-full text-xs font-semibold hover:bg-amber-100 transition shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-amber-500 badge-pulse"></span>
+            <span>Canlı Deneme Seansı</span>
+          </button>
+
+          <!-- Try Bag Button -->
+          <button id="openBagBtn" class="relative flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-full text-sm font-semibold transition shadow-sm">
+            <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            <span class="hidden sm:inline">Deneme Sepetim</span>
+            <span id="bagCounter" class="bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Categories Navigation -->
+      <nav class="flex items-center gap-2 py-3 overflow-x-auto border-t border-slate-100 text-sm no-scrollbar">
+        <button class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-orange-600 text-white shadow-xs" data-category="Tümü">Tümü</button>
+        <button class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition" data-category="Giyim">Giyim & Kaban</button>
+        <button class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition" data-category="Ayakkabı">Ayakkabı & Bot</button>
+        <button class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition" data-category="Takım">Ceket & Takım</button>
+        <button class="category-filter-btn px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition" data-category="Elbise">Davet & Elbise</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80 py-10 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5 text-left">
+          <div class="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 text-orange-700 px-3.5 py-1.5 rounded-full text-xs font-bold">
+            <svg class="w-4 h-4 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            Yeni Nesil Alışveriş Deneyimi
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+            Kapında Dene, <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600">Sadece Beğendiğini Öde!</span>
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg max-w-xl leading-relaxed">
+            Beden veya kalıp derdine son. Beğendiğin elbise veya botun 2 farklı numarasını kapına iste; kurye kapıda beklerken 15 dakika aynada rahatça dene. Uyanı al, diğerini anında teslim et.
+          </p>
+
+          <!-- 4 Pillars -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div class="text-xl mb-1">⏱️</div>
+              <div class="text-xs font-bold text-slate-900">15 Dk Prova</div>
+              <div class="text-[11px] text-slate-500">Kapıda bekleme süresi</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div class="text-xl mb-1">💳</div>
+              <div class="text-xs font-bold text-slate-900">0 TL Ön Tahsilat</div>
+              <div class="text-[11px] text-slate-500">Sadece güvence provizyonu</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div class="text-xl mb-1">🔄</div>
+              <div class="text-xs font-bold text-slate-900">Anında İade</div>
+              <div class="text-[11px] text-slate-500">Kargo şubesine gitmek yok</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+              <div class="text-xl mb-1">⚡</div>
+              <div class="text-xs font-bold text-slate-900">Express Kurye</div>
+              <div class="text-[11px] text-slate-500">Özel askılı araçla teslimat</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card Mockup -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xl relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold">
+                  🛵
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">Kurye Ahmet Kapıda Bekliyor</div>
+                  <div class="text-[11px] text-slate-500">Plaka: 34 KK 7810 &bull; Levent / İst</div>
+                </div>
+              </div>
+              <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> 12:44 Kalan
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=120&q=80" class="w-12 h-12 object-cover rounded-lg">
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Kaşmir Kaban (S Beden)</div>
+                    <div class="text-[11px] text-slate-500">3.450 TL</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-md">
+                  ✅ Aldım (Keep)
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=120&q=80" class="w-12 h-12 object-cover rounded-lg opacity-60">
+                  <div>
+                    <div class="text-xs font-bold text-slate-500">Kaşmir Kaban (M Beden)</div>
+                    <div class="text-[11px] text-slate-400">3.450 TL (Büyük Geldi)</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-md">
+                  ❌ İade (Kuryeye Verildi)
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Tahsil Edilen: <strong class="text-slate-900 font-bold">3.450 TL</strong></span>
+              <span class="text-slate-500">İade/Serbest Kalan: <strong class="text-emerald-600 font-bold">3.450 TL</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">Kapında Denenebilir Trend Ürünler</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Tek tıkla birden fazla beden seçip kapınızda deneyebilirsiniz.</p>
+      </div>
+      <div id="productCountBadge" class="text-xs font-semibold bg-white border border-slate-200 px-3 py-1.5 rounded-full text-slate-600 shadow-xs">
+        5 Ürün Listelendi
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Injected by JavaScript -->
+    </div>
+  </main>
+
+  <!-- Multi-Size Modal -->
+  <div id="tryModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button id="closeTryModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-lg">
+        &times;
+      </button>
+
+      <div class="flex items-center gap-4 mb-4">
+        <img id="modalProductImage" src="" class="w-20 h-24 object-cover rounded-xl border border-slate-100">
+        <div>
+          <span id="modalProductBrand" class="text-xs font-bold uppercase tracking-wider text-orange-600 block"></span>
+          <h3 id="modalProductTitle" class="text-base font-bold text-slate-900 leading-snug"></h3>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="modalProductPrice" class="text-lg font-black text-slate-900"></span>
+            <span id="modalProductOriginalPrice" class="text-xs text-slate-400 line-through"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-orange-50 border border-orange-200/70 p-3.5 rounded-2xl mb-4 text-xs text-orange-800 leading-relaxed">
+        <strong>💡 Kapında Dene Nasıl Çalışır?</strong><br>
+        Aynı üründen tereddüt ettiğiniz <strong>en fazla 2 veya 3 farklı bedeni</strong> aynı anda seçebilirsiniz. Kuryemiz hepsini kapınıza getirir; deneyip karar verirsiniz.
+      </div>
+
+      <!-- Size Selection Checkboxes -->
+      <div class="mb-5">
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+          Kapıda Denemek İstediğiniz Bedenleri Seçiniz:
+        </label>
+        <div id="modalVariantList" class="space-y-2">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <button id="confirmTryAddBtn" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-xl transition shadow-md shadow-orange-200 text-sm flex items-center justify-center gap-2">
+        <span>Seçili Bedenleri Deneme Sepetime Ekle</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Try Bag Drawer -->
+  <div id="tryBagDrawer" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden">
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center font-bold">
+            🛍️
+          </div>
+          <h3 class="font-bold text-slate-900">Deneme Sepetim</h3>
+        </div>
+        <button id="closeBagBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">
+          &times;
+        </button>
+      </div>
+
+      <!-- Item List -->
+      <div id="bagItemsList" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Checkout / Order Footer -->
+      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-500">Kapıda Deneme Güvence Tutarı:</span>
+          <span id="bagTotalPreAuth" class="font-extrabold text-slate-900 text-base">0 TL</span>
+        </div>
+        <div class="text-[11px] text-slate-500 bg-white p-3 rounded-xl border border-slate-200">
+          🛡️ <strong>Sıfır Risk:</strong> Şimdi herhangi bir para çekilmez. Yalnızca kartınızda provizyon blokesi oluşturulur. Kapıda uymayan ürünleri kuryeye verdiğinizde blokeniz anında kalkar.
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Teslimat Zamanı:</label>
+          <select id="slotSelector" class="w-full text-xs font-medium border border-slate-300 rounded-lg p-2 bg-white">
+            <option>Hemen Şimdi (30 Dakikada Kapında)</option>
+            <option>Bugün 14:00 - 16:00</option>
+            <option>Bugün 18:00 - 20:00 (İş Çıkışı)</option>
+            <option>Yarın 10:00 - 12:00</option>
+          </select>
+        </div>
+
+        <button id="startDoorstepBtn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
+          <span>🛵 Kapıma Kurye Çağır</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Doorstep Session Panel -->
+  <div id="doorstepSessionModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl relative max-h-[95vh] overflow-y-auto">
+      <button id="closeSessionModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-lg">
+        &times;
+      </button>
+
+      <!-- Stage 1: On the Way -->
+      <div id="sessionStageOnTheWay" class="space-y-4">
+        <div class="text-center py-4">
+          <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-md shadow-orange-200 badge-pulse">
+            🛵
+          </div>
+          <h3 class="text-xl font-black text-slate-900">Kuryeniz Yolda!</h3>
+          <p class="text-xs text-slate-500 mt-1">Özel askılı kıyafet çantasıyla ürünleriniz kapınıza geliyor.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange-600 text-white font-bold flex items-center justify-center text-sm">
+              AY
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900">Ahmet Yılmaz</div>
+              <div class="text-xs text-slate-500">Elektrikli Scooter &bull; 34 KK 7810</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs font-bold text-emerald-600">⭐ 4.96</div>
+            <div class="text-[11px] text-slate-400">1.420 Teslimat</div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 flex items-center justify-between">
+          <span>Kapı Doğrulama Kodu (OTP):</span>
+          <strong class="font-mono text-sm bg-white px-2 py-0.5 rounded-md border border-amber-300">4819</strong>
+        </div>
+
+        <button id="simulateArrivedBtn" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-xl text-xs sm:text-sm transition shadow-md">
+          (Simülasyon) Kurye Kapıya Geldi Olarak İşaretle
+        </button>
+      </div>
+
+      <!-- Stage 2: Fitting in Progress -->
+      <div id="sessionStageFitting" class="space-y-4 hidden">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold text-orange-600 uppercase tracking-wider block">Canlı Prova Oturumu</span>
+            <h3 class="text-lg font-black text-slate-900">Kurye Kapıda Bekliyor</h3>
+          </div>
+          <div class="text-right">
+            <div id="fittingTimerDisplay" class="text-xl font-black text-rose-600 font-mono">15:00</div>
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Kalan Süre</div>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600">
+          Aynada kıyafetlerinizi deneyiniz. Almak istediğiniz ürün için <strong>"Aldım"</strong>, uymayan için <strong>"İade Et"</strong> seçeneğini işaretleyiniz.
+        </p>
+
+        <!-- Fitting Items Decision Cards -->
+        <div id="fittingItemsContainer" class="space-y-3">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Live Calculation Box -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-500">
+            <span>Bloke Edilen Provizyon:</span>
+            <span id="livePreAuth" class="font-semibold text-slate-700">0 TL</span>
+          </div>
+          <div class="flex justify-between text-slate-900 font-bold text-sm pt-1 border-t border-slate-200">
+            <span>Karttan Çekilecek Tutar (Aldıklarınız):</span>
+            <span id="liveToCharge" class="text-orange-600 font-extrabold text-base">0 TL</span>
+          </div>
+          <div class="flex justify-between text-emerald-700 font-medium">
+            <span>Blokesi Kaldırılan (İadeler):</span>
+            <span id="liveToRefund" class="font-bold">0 TL</span>
+          </div>
+        </div>
+
+        <button id="completeDoorstepBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-emerald-100 flex items-center justify-center gap-2">
+          <span>✅ Alışverişi Tamamla & Kuryeyi Uğurla</span>
+        </button>
+      </div>
+
+      <!-- Stage 3: Completed Receipt -->
+      <div id="sessionStageCompleted" class="space-y-4 hidden text-center py-4">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md shadow-emerald-200">
+          🎉
+        </div>
+        <h3 class="text-2xl font-black text-slate-900">Alışverişiniz Tamamlandı!</h3>
+        <p class="text-xs text-slate-500">
+          Sadece gardırobunuza kattığınız ürünlerin bedeli kartınızdan tahsil edilmiştir. Kalan tutarın blokesi anında çözülmüştür.
+        </p>
+
+        <div id="completedReceiptSummary" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-left space-y-2">
+          <!-- Injected via JS -->
+        </div>
+
+        <button id="closeSessionFinishBtn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm transition">
+          Alışverişe Devam Et
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-orange-600 flex items-center justify-center text-white font-bold text-sm">
+              K
+            </div>
+            <span class="text-lg font-black text-slate-900">Kargo<span class="text-orange-600">Kapımda</span></span>
+          </div>
+          <p class="text-xs text-slate-500 max-w-md leading-relaxed">
+            Türkiye'nin ilk "Kapında Dene, Beğendiğini Al" e-ticaret platformu. Giymeden satın alma devrini geride bırakan, kurye kapıdayken aynada prova imkanı sunan yeni nesil moda ekosistemi.
+          </p>
+          <div class="text-xs font-semibold text-slate-600">
+            Created by <a href="https://11hopem-software.vercel.app" target="_blank" rel="noopener noreferrer" class="text-orange-600 hover:underline">11hopem</a> (11 Hopem Software Ltd. Şti.)
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Hızlı Bağlantılar</h4>
+          <ul class="space-y-2 text-xs text-slate-600">
+            <li><a href="index.html" class="hover:text-orange-600">Ana Sayfa</a></li>
+            <li><a href="#" id="footerTrackBtn" class="hover:text-orange-600">Canlı Deneme Takibi</a></li>
+            <li><a href="mailto:umutocgdr@gmail.com" class="hover:text-orange-600">Kurye / Mağaza Başvurusu</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Hukuki ve Yasal Belgeler</h4>
+          <ul class="space-y-2 text-xs text-slate-600">
+            <li><a href="legal/kvkk.html" class="hover:text-orange-600">KVKK Aydınlatma Metni</a></li>
+            <li><a href="legal/privacy.html" class="hover:text-orange-600">Gizlilik Politikası</a></li>
+            <li><a href="legal/terms.html" class="hover:text-orange-600">Kullanım Koşulları & Künye</a></li>
+            <li><a href="legal/distance-sales.html" class="hover:text-orange-600">Kapında Deneme Satış Sözleşmesi</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <span>&copy; 2026 11hopem (11 Hopem Software Ltd. Şti.). Tüm hakları saklıdır.</span>
+        <span>Made with high standards for modern e-commerce.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web Logic Script (ES Module) -->
+  <script type="module">
+    import { TryBagState } from './src/tryBagState.js';
+
+    // Mock Catalog Products
+    const PRODUCTS = [
+      {
+        id: 'prod-001',
+        title: 'Oversize Kaşmir Yün Kaban',
+        brand: 'Maison Blanc Studio',
+        category: 'Giyim',
+        subCategory: 'Kaban & Mont',
+        originalPrice: 4200,
+        price: 3450,
+        rating: 4.9,
+        reviewCount: 342,
+        isTryAtDoorEligible: true,
+        maxTryQtyPerItem: 3,
+        description: '%100 İtalyan kaşmir yün harmanı oversize kesim lüks kaban. Kapıda 2 veya 3 farklı bedeni isteyip aynada deneyebilirsiniz.',
+        images: [
+          'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80'
+        ],
+        variants: [
+          { id: 'v-001-s', size: 'S Beden', color: 'Camel', stock: 12 },
+          { id: 'v-001-m', size: 'M Beden', color: 'Camel', stock: 18 },
+          { id: 'v-001-l', size: 'L Beden', color: 'Camel', stock: 9 },
+          { id: 'v-001-xl', size: 'XL Beden', color: 'Camel', stock: 5 }
+        ]
+      },
+      {
+        id: 'prod-002',
+        title: 'Hakiki Deri Chelsea Süet Bot',
+        brand: 'Veloce Milano',
+        category: 'Ayakkabı',
+        subCategory: 'Bot & Çizme',
+        originalPrice: 3100,
+        price: 2490,
+        rating: 4.8,
+        reviewCount: 188,
+        isTryAtDoorEligible: true,
+        maxTryQtyPerItem: 2,
+        description: 'Vibram tabanlı el işçiliği hakiki süet İtalyan kalıp bot. Kalıp tereddüdünüz varsa 41 ve 42 numaralarını aynı anda kapınıza isteyin.',
+        images: [
+          'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80'
+        ],
+        variants: [
+          { id: 'v-002-40', size: '40 Numara', color: 'Vizon', stock: 7 },
+          { id: 'v-002-41', size: '41 Numara', color: 'Vizon', stock: 14 },
+          { id: 'v-002-42', size: '42 Numara', color: 'Vizon', stock: 15 },
+          { id: 'v-002-43', size: '43 Numara', color: 'Vizon', stock: 8 }
+        ]
+      },
+      {
+        id: 'prod-003',
+        title: 'Kruvaze İtalyan Yün Takım Ceketi',
+        brand: 'Sartoria 11',
+        category: 'Takım',
+        subCategory: 'Ceket & Takım',
+        originalPrice: 5800,
+        price: 4890,
+        rating: 5.0,
+        reviewCount: 94,
+        isTryAtDoorEligible: true,
+        maxTryQtyPerItem: 2,
+        description: 'Klasik İtalyan terzilik işçiliği kruvaze ceket. Omuz ve kol oturuşunu kurye kapınızda beklerken rahatça aynada deneyin.',
+        images: [
+          'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'
+        ],
+        variants: [
+          { id: 'v-003-48', size: '48 (M)', color: 'Gece Mavisi', stock: 6 },
+          { id: 'v-003-50', size: '50 (L)', color: 'Gece Mavisi', stock: 11 },
+          { id: 'v-003-52', size: '52 (XL)', color: 'Gece Mavisi', stock: 8 }
+        ]
+      },
+      {
+        id: 'prod-004',
+        title: 'İpek Saten Midi Kokteyl Elbisesi',
+        brand: 'Atelier Aurelia',
+        category: 'Elbise',
+        subCategory: 'Elbise',
+        originalPrice: 3600,
+        price: 2890,
+        rating: 4.9,
+        reviewCount: 220,
+        isTryAtDoorEligible: true,
+        maxTryQtyPerItem: 3,
+        description: 'Drapeli saf ipek saten elbise. Özel davetiniz öncesi 36 ve 38 bedenini kapıda deneyip tam oturanı seçin.',
+        images: [
+          'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80'
+        ],
+        variants: [
+          { id: 'v-004-36', size: '36 (S)', color: 'Zümrüt Yeşili', stock: 10 },
+          { id: 'v-004-38', size: '38 (M)', color: 'Zümrüt Yeşili', stock: 12 },
+          { id: 'v-004-40', size: '40 (L)', color: 'Zümrüt Yeşili', stock: 5 }
+        ]
+      },
+      {
+        id: 'prod-005',
+        title: 'Retro Runner Süet Sneaker',
+        brand: 'Aura Sportswear',
+        category: 'Ayakkabı',
+        subCategory: 'Sneaker',
+        originalPrice: 2400,
+        price: 1850,
+        rating: 4.7,
+        reviewCount: 412,
+        isTryAtDoorEligible: true,
+        maxTryQtyPerItem: 2,
+        description: 'Ortopedik tabanlı hafif şehir koşu ayakkabısı. Hem tarz hem maksimum konfor. Kapıda yarım numara farkını test edin.',
+        images: [
+          'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80'
+        ],
+        variants: [
+          { id: 'v-005-39', size: '39 Numara', color: 'Kemik / Beyaz', stock: 15 },
+          { id: 'v-005-40', size: '40 Numara', color: 'Kemik / Beyaz', stock: 20 },
+          { id: 'v-005-41', size: '41 Numara', color: 'Kemik / Beyaz', stock: 22 },
+          { id: 'v-005-42', size: '42 Numara', color: 'Kemik / Beyaz', stock: 18 }
+        ]
+      }
+    ];
+
+    const bagState = new TryBagState();
+    let selectedModalProduct = null;
+    let timerInterval = null;
+
+    // DOM Elements
+    const grid = document.getElementById('productGrid');
+    const bagCounter = document.getElementById('bagCounter');
+    const tryModal = document.getElementById('tryModal');
+    const tryBagDrawer = document.getElementById('tryBagDrawer');
+    const doorstepSessionModal = document.getElementById('doorstepSessionModal');
+    const activeSessionNavBtn = document.getElementById('activeSessionNavBtn');
+
+    function renderProducts(list) {
+      grid.innerHTML = '';
+      document.getElementById('productCountBadge').textContent = `${list.length} Ürün Listelendi`;
+
+      list.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col group';
+        card.innerHTML = `
+          <div class="relative aspect-4/5 overflow-hidden bg-slate-100">
+            <img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-orange-700 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1">
+              <span>⚡</span> Kapında Dene
+            </div>
+            <div class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+              ${p.maxTryQtyPerItem} Farklı Beden Seçilebilir
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${p.brand}</div>
+            <h4 class="font-bold text-slate-900 text-sm mt-0.5 line-clamp-1">${p.title}</h4>
+            <div class="flex items-center gap-1 text-xs text-amber-500 mt-1">
+              <span>★</span>
+              <span class="font-bold text-slate-800">${p.rating}</span>
+              <span class="text-slate-400">(${p.reviewCount})</span>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-baseline justify-between">
+              <div>
+                <span class="text-lg font-black text-slate-900">${p.price.toLocaleString('tr-TR')} TL</span>
+                <span class="text-xs text-slate-400 line-through ml-1">${p.originalPrice.toLocaleString('tr-TR')} TL</span>
+              </div>
+            </div>
+            <button class="open-try-modal-btn mt-3 w-full bg-orange-50 hover:bg-orange-600 hover:text-white text-orange-700 border border-orange-200 hover:border-orange-600 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5" data-id="${p.id}">
+              <span>⚡ Kapıda Dene</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Bind buttons
+      document.querySelectorAll('.open-try-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prodId = btn.getAttribute('data-id');
+          openTryModal(prodId);
+        });
+      });
+    }
+
+    function openTryModal(productId) {
+      selectedModalProduct = PRODUCTS.find(p => p.id === productId);
+      if (!selectedModalProduct) return;
+
+      document.getElementById('modalProductImage').src = selectedModalProduct.images[0];
+      document.getElementById('modalProductBrand').textContent = selectedModalProduct.brand;
+      document.getElementById('modalProductTitle').textContent = selectedModalProduct.title;
+      document.getElementById('modalProductPrice').textContent = `${selectedModalProduct.price.toLocaleString('tr-TR')} TL`;
+      document.getElementById('modalProductOriginalPrice').textContent = `${selectedModalProduct.originalPrice.toLocaleString('tr-TR')} TL`;
+
+      const listContainer = document.getElementById('modalVariantList');
+      listContainer.innerHTML = '';
+
+      selectedModalProduct.variants.forEach(v => {
+        const row = document.createElement('label');
+        row.className = 'flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-orange-500 cursor-pointer bg-slate-50/50 hover:bg-white transition text-xs';
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <input type="checkbox" value="${v.id}" class="modal-variant-checkbox w-4 h-4 text-orange-600 rounded border-slate-300 focus:ring-orange-500">
+            <div>
+              <strong class="font-bold text-slate-800">${v.size}</strong>
+              <span class="text-slate-500 ml-1">(${v.color})</span>
+            </div>
+          </div>
+          <span class="text-emerald-600 font-medium">Stokta (${v.stock})</span>
+        `;
+        listContainer.appendChild(row);
+      });
+
+      tryModal.classList.remove('hidden');
+    }
+
+    document.getElementById('closeTryModalBtn').addEventListener('click', () => {
+      tryModal.classList.add('hidden');
+    });
+
+    document.getElementById('confirmTryAddBtn').addEventListener('click', () => {
+      const selectedBoxes = Array.from(document.querySelectorAll('.modal-variant-checkbox:checked'));
+      if (selectedBoxes.length === 0) {
+        alert('Lütfen denemek istediğiniz en az bir beden seçiniz.');
+        return;
+      }
+
+      try {
+        selectedBoxes.forEach(box => {
+          const variantId = box.value;
+          const variant = selectedModalProduct.variants.find(v => v.id === variantId);
+          bagState.addItem(selectedModalProduct, variant);
+        });
+
+        updateBagUI();
+        tryModal.classList.add('hidden');
+        openBag();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    function updateBagUI() {
+      const items = bagState.getItems();
+      bagCounter.textContent = items.length;
+
+      const listContainer = document.getElementById('bagItemsList');
+      listContainer.innerHTML = '';
+
+      if (items.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-12 text-slate-400">
+            <div class="text-4xl mb-2">🛍️</div>
+            <div class="text-sm font-semibold text-slate-600">Deneme sepetiniz boş</div>
+            <div class="text-xs mt-1">Ürünlerin üzerindeki "Kapıda Dene" butonuna tıklayarak beden seçebilirsiniz.</div>
+          </div>
+        `;
+      } else {
+        items.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs';
+          row.innerHTML = `
+            <div class="flex items-center gap-3">
+              <img src="${item.image}" class="w-12 h-14 object-cover rounded-lg border border-slate-200">
+              <div>
+                <div class="font-bold text-slate-900">${item.title}</div>
+                <div class="text-slate-500 font-medium">${item.size} &bull; ${item.color}</div>
+                <div class="font-extrabold text-orange-600 mt-0.5">${item.price.toLocaleString('tr-TR')} TL</div>
+              </div>
+            </div>
+            <button class="remove-bag-item-btn text-rose-500 hover:text-rose-700 font-bold p-1" data-id="${item.id}">
+              Kaldır
+            </button>
+          `;
+          listContainer.appendChild(row);
+        });
+
+        document.querySelectorAll('.remove-bag-item-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            bagState.removeItem(btn.getAttribute('data-id'));
+            updateBagUI();
+          });
+        });
+      }
+
+      document.getElementById('bagTotalPreAuth').textContent = `${bagState.getTotalPreAuthAmount().toLocaleString('tr-TR')} TL`;
+    }
+
+    function openBag() {
+      updateBagUI();
+      tryBagDrawer.classList.remove('hidden');
+    }
+
+    document.getElementById('openBagBtn').addEventListener('click', openBag);
+    document.getElementById('closeBagBtn').addEventListener('click', () => {
+      tryBagDrawer.classList.add('hidden');
+    });
+
+    // Start Session Flow
+    document.getElementById('startDoorstepBtn').addEventListener('click', () => {
+      if (bagState.getItems().length === 0) {
+        alert('Deneme sepetinize ürün ekleyiniz.');
+        return;
+      }
+
+      const slot = document.getElementById('slotSelector').value;
+      bagState.startDoorstepSession({
+        name: 'Umut Öçgüder',
+        phone: '0532 111 22 33',
+        address: 'Levent Mah. Cömert Sok. No: 14 Beşiktaş / İstanbul',
+        slot
+      });
+
+      tryBagDrawer.classList.add('hidden');
+      activeSessionNavBtn.classList.remove('hidden');
+      openDoorstepSessionModal();
+    });
+
+    function openDoorstepSessionModal() {
+      const session = bagState.activeSession;
+      if (!session) return;
+
+      doorstepSessionModal.classList.remove('hidden');
+
+      if (session.status === 'DISPATCHED') {
+        document.getElementById('sessionStageOnTheWay').classList.remove('hidden');
+        document.getElementById('sessionStageFitting').classList.add('hidden');
+        document.getElementById('sessionStageCompleted').classList.add('hidden');
+      } else if (session.status === 'FITTING_IN_PROGRESS') {
+        renderFittingStage();
+      }
+    }
+
+    document.getElementById('activeSessionNavBtn').addEventListener('click', openDoorstepSessionModal);
+    document.getElementById('footerTrackBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      openDoorstepSessionModal();
+    });
+
+    document.getElementById('closeSessionModalBtn').addEventListener('click', () => {
+      doorstepSessionModal.classList.add('hidden');
+    });
+
+    // Courier Arrived
+    document.getElementById('simulateArrivedBtn').addEventListener('click', () => {
+      bagState.markDoorstepArrived();
+      renderFittingStage();
+    });
+
+    function renderFittingStage() {
+      document.getElementById('sessionStageOnTheWay').classList.add('hidden');
+      document.getElementById('sessionStageFitting').classList.remove('hidden');
+      document.getElementById('sessionStageCompleted').classList.add('hidden');
+
+      startFittingTimer();
+
+      const container = document.getElementById('fittingItemsContainer');
+      container.innerHTML = '';
+
+      bagState.activeSession.items.forEach(item => {
+        const itemCard = document.createElement('div');
+        itemCard.className = 'p-3.5 rounded-2xl border border-slate-200 bg-white shadow-xs space-y-2';
+        itemCard.innerHTML = `
+          <div class="flex items-center justify-between text-xs">
+            <div class="flex items-center gap-3">
+              <img src="${item.image}" class="w-12 h-14 object-cover rounded-lg">
+              <div>
+                <div class="font-bold text-slate-900">${item.title}</div>
+                <div class="text-slate-500">${item.size} &bull; ${item.price.toLocaleString('tr-TR')} TL</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button class="decision-btn px-3 py-1.5 rounded-lg font-bold text-xs border transition ${item.decision === 'KEPT' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-emerald-500'}" data-id="${item.id}" data-decision="KEPT">
+                ✅ Aldım
+              </button>
+              <button class="decision-btn px-3 py-1.5 rounded-lg font-bold text-xs border transition ${item.decision === 'RETURNED' ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-rose-500'}" data-id="${item.id}" data-decision="RETURNED">
+                ❌ İade
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(itemCard);
+      });
+
+      document.querySelectorAll('.decision-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const itemId = btn.getAttribute('data-id');
+          const decision = btn.getAttribute('data-decision');
+          bagState.setItemDecision(itemId, decision);
+          renderFittingStage();
+        });
+      });
+
+      updateLiveSettlementBox();
+    }
+
+    function updateLiveSettlementBox() {
+      const settlement = bagState.calculateLiveSettlement();
+      if (!settlement) return;
+
+      document.getElementById('livePreAuth').textContent = `${settlement.preAuthAmount.toLocaleString('tr-TR')} TL`;
+      document.getElementById('liveToCharge').textContent = `${settlement.toChargeAmount.toLocaleString('tr-TR')} TL`;
+      document.getElementById('liveToRefund').textContent = `${settlement.toRefundAmount.toLocaleString('tr-TR')} TL`;
+    }
+
+    function startFittingTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      let remaining = bagState.activeSession.fittingTimeRemainingSeconds || (15 * 60);
+
+      const timerEl = document.getElementById('fittingTimerDisplay');
+
+      timerInterval = setInterval(() => {
+        remaining--;
+        bagState.activeSession.fittingTimeRemainingSeconds = remaining;
+
+        const minutes = Math.floor(remaining / 60).toString().padStart(2, '0');
+        const seconds = (remaining % 60).toString().padStart(2, '0');
+        timerEl.textContent = `${minutes}:${seconds}`;
+
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          alert('15 dakikalık kapıda deneme süreniz doldu. Lütfen seçimlerinizi onaylayınız.');
+        }
+      }, 1000);
+    }
+
+    // Complete Doorstep
+    document.getElementById('completeDoorstepBtn').addEventListener('click', () => {
+      try {
+        const completed = bagState.completeSession();
+        if (timerInterval) clearInterval(timerInterval);
+
+        activeSessionNavBtn.classList.add('hidden');
+        document.getElementById('sessionStageFitting').classList.add('hidden');
+        document.getElementById('sessionStageCompleted').classList.remove('hidden');
+
+        const summaryBox = document.getElementById('completedReceiptSummary');
+        summaryBox.innerHTML = `
+          <div class="flex justify-between">
+            <span class="text-slate-500">Dijital Fiş No:</span>
+            <strong class="font-mono text-slate-900">${completed.settlement.receiptNumber}</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">Karttan Kesilen Tutar:</span>
+            <strong class="text-slate-900 font-extrabold">${completed.settlement.toChargeAmount.toLocaleString('tr-TR')} TL</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">İptal Edilen / İade Blokesi:</span>
+            <strong class="text-emerald-600 font-bold">${completed.settlement.toRefundAmount.toLocaleString('tr-TR')} TL</strong>
+          </div>
+          <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-200">
+            Kurye teslim fişiniz e-arşiv faturası olarak e-posta adresinize gönderilmiştir.
+          </div>
+        `;
+        updateBagUI();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.getElementById('closeSessionFinishBtn').addEventListener('click', () => {
+      doorstepSessionModal.classList.add('hidden');
+    });
+
+    // Category Filter Buttons
+    document.querySelectorAll('.category-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.category-filter-btn').forEach(b => {
+          b.className = 'category-filter-btn px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition';
+        });
+        btn.className = 'category-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-orange-600 text-white shadow-xs';
+
+        const cat = btn.getAttribute('data-category');
+        if (cat === 'Tümü') {
+          renderProducts(PRODUCTS);
+        } else {
+          renderProducts(PRODUCTS.filter(p => p.category === cat));
+        }
+      });
+    });
+
+    // Search Filter
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p =>
+        p.title.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q)
+      );
+      renderProducts(filtered);
+    });
+
+    // Initial render
+    renderProducts(PRODUCTS);
+  </script>
+</body>
+</html>
