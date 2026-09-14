@@ -1,0 +1,70 @@
+<!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
+# Kargo Kapımda — İş Günlüğü (Worklog & AI Context Handoff)
+
+## [2026-09-14 09:30] - Çok Katmanlı Mimari (Backend, Web Storefront, Native iOS) Uygulandı
+
+### Görev ve Amaç
+- Kullanıcının "Trendyol gibi bir e-ticaret sitesi ancak müşteriler almak istedikleri ürünleri kapısına kadar getirip deneyebiliyor... en güncel mimariyle en güncel kodlarla ios and web be şeklinde ayrı ayrı native şekilde güzelce yaz" talebi eksiksiz uygulandı.
+
+### Teknik Kararlar ve Mimari Değişiklikler
+1. **Backend (`backend/`):**
+   - Node.js 26 (ESM) REST API.
+   - Kapıda Deneme Seans Motoru (`TrySessionService`): Beden/ürün validasyonu, 5 parça üst sınırı, kart ön provizyonu (`PaymentService`), kurye atama ve 4 haneli kapı OTP kodu (`CourierService`).
+   - Kapıda prova başlatma (`courierArrived` ile 15 dakikalık oturum zamanı).
+   - Kapıda anlık mahsuplaşma (`settleSession`): Sadece onaylanan (kept) ürünlerin tahsilatı, kalan tutarın blokajının iptali/iadesi.
+   - Node.js yerel test koşucusu (`node --test`) ile 19/19 test (%100 All Passed).
+
+2. **Web Storefront (`web/`):**
+   - Trendyol standartlarında responsive vitrin, kategori filtreleme, arama.
+   - "⚡ Kapında Dene" çoklu beden seçim modalı (aynı üründen 2-3 beden seçebilme).
+   - "Deneme Sepetim" (Try Bag) çekmecesi, teslimat zaman dilimi ve kurye çağırma.
+   - Canlı Kapıda Deneme Simülatörü: Kurye yolda takibi, 15:00 geri sayım sayacı, parça bazında interaktif "✅ Aldım / ❌ İade" butonları, anlık finansal mahsuplaşma özeti ve dijital fiş makbuzu.
+   - KVKK Aydınlatma Metni, Gizlilik Politikası, Kullanım Koşulları & Künye, Kapıda Deneme Mesafeli Satış Sözleşmesi.
+   - Node.js yerel test koşucusu ile 4/4 test (%100 All Passed).
+
+3. **iOS Native (`ios/`):**
+   - Apple Swift 6 / SwiftUI MVVM mimarisi (`Package.swift` ve Xcode uyumlu).
+   - Modeller: `Product`, `ProductVariant`, `TryBagItem`, `DoorstepSession`, `Courier`, `DoorstepSettlement`.
+   - `DoorstepSessionManager`: Deneme sepeti yönetimi, ön provizyon hesabı, OTP doğrulama, kapıda karar verme ve mahsuplaşma.
+   - Ekranlar: `CatalogView`, `ProductDetailView`, `TryBagView`, `DoorstepSessionView`.
+   - `FittingSessionTests`: 4/4 test (%100 All Passed).
+
+4. **Kök Yönetimi ve Otomasyon:**
+   - Kök `package.json` üzerinden `npm test` komutuyla 27 testin tamamı (Backend, Web, iOS) ardışık olarak otomatik koşulur ve doğrulanır.
+   - Tüm kod dosyalarında `Created by 11hopem (11 Hopem Software Ltd. Şti.)` imzası yer alır.
+
+### Etkilenen Dosyalar
+- `AGENTS.md`
+- `CLAUDE.md`
+- `README.md`
+- `WORKLOG.md`
+- `.gitignore`
+- `package.json`
+- `vercel.json`
+- `backend/package.json`
+- `backend/src/models/types.js`
+- `backend/src/services/catalogService.js`
+- `backend/src/services/paymentService.js`
+- `backend/src/services/courierService.js`
+- `backend/src/services/trySessionService.js`
+- `backend/src/app.js`
+- `backend/src/server.js`
+- `backend/tests/*.test.js`
+- `web/package.json`
+- `web/index.html`
+- `web/vercel.json`
+- `web/src/tryBagState.js`
+- `web/legal/*.html`
+- `web/tests/tryBag.test.js`
+- `ios/Package.swift`
+- `ios/Sources/KargoKapimda/**/*.swift`
+- `ios/Tests/KargoKapimdaTests/FittingSessionTests.swift`
+- `/Users/umut/ai-context/projeler/kargokapimda.md`
+- `/Users/umut/ai-context/01-projeler.md`
+
+### Test Sonuçları
+- `npm test`: **27/27 Passed, 0 Failures.**
+
+### Sıradaki Adımlar
+- GitHub üzerinde `umutocguder/kargokapimda` private reposu oluşturulup ilk commit pushlanabilir.
+- Vercel üzerinde canlı web yayını (`kargokapimda.vercel.app`) devreye alınabilir.
