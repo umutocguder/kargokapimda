@@ -1,6 +1,31 @@
 <!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
 # Kargo Kapımda — İş Günlüğü (Worklog & AI Context Handoff)
 
+## [2026-09-21 16:05] - Konuma ve Tarayıcıya Göre Otomatik TR/EN Dil Desteği (i18n) Eklendi
+
+### Görev ve Amaç
+- Kullanıcının "tr eng desteği getir sayfaya girdiği yere göre" talimatı doğrultusunda web vitrinine dinamik iki dilli (Türkçe / İngilizce) uluslararasılaştırma (i18n) motoru entegre edildi.
+
+### Teknik Kararlar ve Mimari Değişiklikler
+- **Otomatik Dil Tespiti (`web/src/i18n.js`):**
+  - Kullanıcının `localStorage` tercihi (`kargokapimda_lang`), URL parametresi (`?lang=en`/`?lang=tr`), saat dilimi (`Intl.DateTimeFormat().resolvedOptions().timeZone` — Istanbul/Turkey) ve tarayıcı dili (`navigator.language`) üzerinden akıllı konum ve dil tespiti.
+- **Kapsamlı Çeviri Sözlüğü:**
+  - Tüm vitrin, duyuru barı, kategoriler, 4 temel değer sütunu, ürün bilgileri (başlık, açıklama, beden, renk), "Kapında Dene" modalı, deneme sepeti, kurye canlı takip ekranı, 15:00 prova sayacı, "✅ Aldım / ❌ İade" butonları, anlık mahsuplaşma özeti ve yasal altbilgi eksiksiz çevrildi.
+- **Navbar Dil Değiştirici:**
+  - Navigasyon barına anlık `🇹🇷 TR | 🇬🇧 EN` toggle bileşeni eklendi; tıklandığında sayfa yenilenmeden tüm metinler, ürünler ve sepet reaktif olarak seçilen dile çevrilir.
+- **Test Kapsamı (`web/tests/i18n.test.js`):**
+  - 10 yeni birim testi yazıldı ve doğrulandı. Toplam test sayısı 27'den 37'ye çıkarıldı.
+
+### Etkilenen Dosyalar
+- `web/src/i18n.js` (YENİ)
+- `web/tests/i18n.test.js` (YENİ)
+- `web/index.html` (DÜZENLENDİ)
+
+### Test Sonuçları
+- `npm test`: **37/37 Passed, 0 Failures.** (Backend: 19, Web: 14, iOS: 4)
+
+---
+
 ## [2026-09-14 09:30] - Çok Katmanlı Mimari (Backend, Web Storefront, Native iOS) Uygulandı
 
 ### Görev ve Amaç
