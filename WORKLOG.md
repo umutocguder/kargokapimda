@@ -1,6 +1,26 @@
 <!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
 # Kargo Kapımda — İş Günlüğü (Worklog & AI Context Handoff)
 
+## [2026-09-22 10:18] - Vercel Canlı Üretim Dağıtımı ve GitHub Otomatik CI/CD Tamamlandı
+
+### Görev ve Amaç
+- Kullanıcının "vercelde yayınla" talimatı doğrultusunda Kargo Kapımda web platformu Vercel üretim ortamına canlıya alındı.
+
+### Teknik Kararlar ve Dağıtım Detayları
+- **Temiz Domain:** `https://kargokapimda.vercel.app` (Rastgele hash kullanılmadı).
+- **Statik ve Çok Katmanlı Mimari Yapılandırması:**
+  - `vercel.json` üzerinde `outputDirectory: "web"`, `cleanUrls: true` ve katı güvenlik başlıkları (`Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Strict-Transport-Security`) tanımlandı.
+  - `.vercelignore` oluşturularak iOS (`ios/`) ve backend yerel derleme dosyaları (`.build/`) dağıtım kapsamı dışına çıkarıldı (96.5 KB ultra hafif yükleme).
+- **GitHub Otomatik CI/CD:**
+  - Proje `umutocguder/kargokapimda` GitHub reposuna bağlandı; `origin main` dalına her push atıldığında Vercel otomatik derleme ve dağıtım yapacaktır.
+- **Canlı Doğrulama:**
+  - `https://kargokapimda.vercel.app` üzerinden HTTP/2 200 OK yanıtı, güvenlik başlıkları ve `/legal/kvkk`, `/legal/privacy`, `/legal/terms`, `/legal/distance-sales` sayfaları doğrulandı.
+
+### Test Sonuçları
+- `npm test`: **37/37 Passed, 0 Failures.**
+
+---
+
 ## [2026-09-21 16:05] - Konuma ve Tarayıcıya Göre Otomatik TR/EN Dil Desteği (i18n) Eklendi
 
 ### Görev ve Amaç

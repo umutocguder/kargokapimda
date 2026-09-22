@@ -1,0 +1,8 @@
+# Created by 11hopem (11 Hopem Software Ltd. Şti.)
+# Ignore non-web directories for Vercel deployment
+ios/
+backend/
+.build/
+DerivedData/
+node_modules/
+.git/

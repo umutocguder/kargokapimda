@@ -3,6 +3,9 @@
 
 > Trendyol konseptinde, müşterilerin beğendikleri ürünleri (farklı beden ve renkleriyle) kapılarına kadar getirtip, kurye beklerken deneyerek sadece beğendiklerini anında satın alabildikleri, uymayanları kapıda kuryeye geri teslim ettikleri yeni nesil e-ticaret platformu.
 
+- **Canlı Web Vitrini:** [https://kargokapimda.vercel.app](https://kargokapimda.vercel.app) (Vercel Otomatik CI/CD)
+- **GitHub Uzak Depo:** `https://github.com/umutocguder/kargokapimda` (Private)
+
 ---
 
 ## 🚀 Katmanlar ve Proje Yapısı
