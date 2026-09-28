@@ -113,3 +113,11 @@
 ### Sıradaki Adımlar
 - GitHub üzerinde `umutocguder/kargokapimda` private reposu oluşturulup ilk commit pushlanabilir.
 - Vercel üzerinde canlı web yayını (`kargokapimda.vercel.app`) devreye alınabilir.
+
+
+---
+
+## 2026-09-28 08:33 - Zorunlu Marka Kimliği ve Logo Standardı
+- **Görev ve Amaç**: Kargo Kapımda platformuna özgün vektör logo (`web/logo.svg`, `assets/logo.svg`, `web/favicon.svg`) eklenmesi ve marka kimliği standardının sağlanması.
+- **Doğrulama**: 14 adet otomatik test çalıştırıldı (All Passed).
+- **Etkilenen Dosyalar**: `web/logo.svg`, `web/favicon.svg`, `assets/logo.svg`, `WORKLOG.md`.
