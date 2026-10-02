@@ -27,3 +27,7 @@ DerivedData/
 # Vercel
 .vercel/
 .vercel
+
+# Backups
+backend/data/backups/*_backup_*.json
+
