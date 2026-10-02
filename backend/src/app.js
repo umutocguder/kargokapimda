@@ -9,12 +9,21 @@ import { CatalogService } from './services/catalogService.js';
 import { PaymentService } from './services/paymentService.js';
 import { CourierService } from './services/courierService.js';
 import { TrySessionService } from './services/trySessionService.js';
+import { BackupService } from './services/backupService.js';
 
 export function createApp() {
   const catalogService = new CatalogService();
   const paymentService = new PaymentService();
   const courierService = new CourierService();
   const trySessionService = new TrySessionService(catalogService, paymentService, courierService);
+  const backupService = new BackupService(catalogService, trySessionService);
+
+  // Autonomous pre-run backup
+  try {
+    backupService.createBackup();
+  } catch (e) {
+    console.warn('[Auto-Backup Warning]', e.message);
+  }
 
   const server = http.createServer(async (req, res) => {
     // Enable CORS
@@ -153,5 +162,6 @@ export function createApp() {
     }
   });
 
-  return { server, catalogService, paymentService, courierService, trySessionService };
+  return { server, catalogService, paymentService, courierService, trySessionService, backupService };
 }
+

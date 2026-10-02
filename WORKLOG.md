@@ -129,3 +129,15 @@
 - **Görev ve Amaç**: Chrome sekmesinde özgün Kargo Kapımda logosunun görüntülenmesi için `web/favicon.ico`, `web/og-image.png`, `web/robots.txt` ve `web/sitemap.xml` dosyaları oluşturuldu; `web/index.html` içine metadata icons, Open Graph, Twitter ve Schema.org WebSite JSON-LD entegre edildi.
 - **Doğrulama**: 14 adet test çalıştırıldı (All Passed).
 - **Etkilenen Dosyalar**: `web/favicon.ico`, `web/og-image.png`, `web/robots.txt`, `web/sitemap.xml`, `web/index.html`, `WORKLOG.md`.
+
+---
+
+## 2026-10-02 16:39 - Zorunlu Otomatik Backend Veri Yedekleme Standardı
+- **Görev ve Amaç**: Sistemin kendi kendini yedeklemesi ilkesi doğrultusunda, Kargo Kapımda backend veri havuzu (ürün kataloğu, aktif deneme oturumları, kurye ve ödeme verileri) için otomatik SHA-256 kontrollü ve zaman damgalı snapshot yedekleme sistemi kuruldu.
+- **Teknik Kararlar ve Mimarî**:
+  1. `backend/src/services/backupService.js`: `createBackup()`, `verifyDataIntegrity()`, `restoreFromLatestBackup()` fonksiyonları kodlandı.
+  2. `backend/src/app.js`: Sunucu başlatılırken ve `pretest` aşamasında otonom veri yedekleme bağlandı.
+  3. `backend/scripts/backupBackend.js`: Standalone ve npm script hook'u olarak bağlandı.
+  4. `backend/tests/backup.test.js`: Yedek oluşturma, bütünlük ve tam geri yükleme testleri yazıldı (Backend 20/20, Web 14/14, iOS 4/4 test %100 başarılı).
+- **Doğrulama**: Toplam 38 test başarılı, `origin main`'e aktarıldı.
+
