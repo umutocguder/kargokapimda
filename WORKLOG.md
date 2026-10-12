@@ -1,4 +1,4 @@
-<!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
+<!-- Created by 11Hopem -->
 # Kargo Kapımda — İş Günlüğü (Worklog & AI Context Handoff)
 
 ## [2026-09-22 10:18] - Vercel Canlı Üretim Dağıtımı ve GitHub Otomatik CI/CD Tamamlandı
@@ -76,7 +76,7 @@
 
 4. **Kök Yönetimi ve Otomasyon:**
    - Kök `package.json` üzerinden `npm test` komutuyla 27 testin tamamı (Backend, Web, iOS) ardışık olarak otomatik koşulur ve doğrulanır.
-   - Tüm kod dosyalarında `Created by 11hopem (11 Hopem Software Ltd. Şti.)` imzası yer alır.
+   - Tüm kod dosyalarında `Created by 11Hopem` imzası yer alır.
 
 ### Etkilenen Dosyalar
 - `AGENTS.md`
