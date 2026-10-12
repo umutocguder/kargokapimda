@@ -1,4 +1,4 @@
-<!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
+<!-- Created by 11Hopem -->
 # Kargo Kapımda — Proje Mimarisi, Standartları ve Kuralları
 
 Bu doküman **Kargo Kapımda** ("Kapında Dene / Try Before You Buy" E-Ticaret Ekosistemi) projesine ait teknik mimariyi, geliştirme standartlarını ve bağlayıcı kuralları belirler.
@@ -28,7 +28,7 @@ Bu doküman **Kargo Kapımda** ("Kapında Dene / Try Before You Buy" E-Ticaret E
 
 ## 3. Kodlama ve Kalite Standartları
 1. **Kaynak Kod Dili (%100 İngilizce):** Değişkenler, fonksiyonlar, modeller, arayüzler, testler ve commit mesajları istisnasız İngilizce yazılır. Kullanıcı arayüzü ve etiketler Türkçe'dir.
-2. **11hopem İmzası:** Bütün kaynak kod, stil ve test dosyalarının en başında `Created by 11hopem (11 Hopem Software Ltd. Şti.)` telif ve lisans bloğu yer alır.
+2. **11hopem İmzası:** Bütün kaynak kod, stil ve test dosyalarının en başında `Created by 11Hopem` telif ve lisans bloğu yer alır.
 3. **Zorunlu Otomatik Test (Zero Untested Code):** Yazılan her modül ve iş mantığı için otomatik testler yazılır. Testler geçmeden kod tamamlanmış kabul edilmez.
 4. **Otomatik Git Commit & Push:** Geliştirmeler tamamlandığında standart commit mesajı ile `origin main` private reposuna pushlanır.
 5. **Kesin Şirket İzolasyonu:** Şirket kodlarına (`/Users/umut/intetra/`) kesinlikle dokunulmaz.

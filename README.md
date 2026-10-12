@@ -1,4 +1,4 @@
-<!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
+<!-- Created by 11Hopem -->
 # Kargo Kapımda — "Kapında Dene" E-Ticaret Ekosistemi
 
 > Trendyol konseptinde, müşterilerin beğendikleri ürünleri (farklı beden ve renkleriyle) kapılarına kadar getirtip, kurye beklerken deneyerek sadece beğendiklerini anında satın alabildikleri, uymayanları kapıda kuryeye geri teslim ettikleri yeni nesil e-ticaret platformu.
@@ -47,5 +47,5 @@ npm start      # Web arayüzünü yerelde aç (veya Vercel dağıtımı)
 
 ## 🔒 Kalite ve Lisans
 
-- **Mühendislik:** [11 Hopem Software Ltd. Şti.](https://11hopem-software.vercel.app)
+- **Mühendislik:** [11Hopem](https://11hopem-software.vercel.app)
 - **Telif Hakkı:** Copyright (c) 2026 11hopem. All rights reserved.
