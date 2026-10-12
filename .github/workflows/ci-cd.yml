@@ -1,0 +1,45 @@
+name: Autonomous CI/CD Pipeline & Release
+
+# Created by 11Hopem
+# Copyright (c) 2026 11hopem. All rights reserved.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-backend-and-web:
+    name: Backend & Web Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Backend Tests
+        run: cd backend && npm install && npm test
+      - name: Web Tests
+        run: cd web && npm install && npm test
+
+  release:
+    name: Release
+    needs: test-backend-and-web
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: "Release v1.0.${{ github.run_number }} - Kargo Kapımda"
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,4 +1,4 @@
-# Created by 11hopem (11 Hopem Software Ltd. Şti.)
+# Created by 11Hopem
 # Ignore non-web directories for Vercel deployment
 ios/
 backend/
