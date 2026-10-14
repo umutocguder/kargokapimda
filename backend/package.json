@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "type": "module",
   "scripts": {
-    "test": "node --test 'tests/**/*.test.js'",
+    "test": "node --test tests/*.test.js",
     "backup": "node scripts/backupBackend.js",
     "pretest": "node scripts/backupBackend.js",
     "start": "node src/server.js"
