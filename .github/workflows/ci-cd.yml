@@ -1,7 +1,7 @@
 name: Autonomous CI/CD Pipeline & Release
 
 # Created by 11Hopem
-# Copyright (c) 2026 11hopem. All rights reserved.
+# Copyright (c) 2026 11Hopem. All rights reserved.
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Backend Tests
         run: cd backend && npm install && npm test
       - name: Web Tests
@@ -41,5 +41,6 @@ jobs:
           tag_name: v1.0.${{ github.run_number }}
           name: "Release v1.0.${{ github.run_number }} - Kargo Kapımda"
           generate_release_notes: true
+          make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

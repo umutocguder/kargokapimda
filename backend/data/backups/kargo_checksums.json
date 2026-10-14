@@ -1,5 +1,32 @@
 [
   {
+    "timestamp": "2026-10-14T07:15:28.312Z",
+    "productsCount": 5,
+    "sessionsCount": 0,
+    "sha256": "eac952efdd0fca8c6e437b4117fbf78c77c2b5cc12899d64e03921b0cd804e47",
+    "fileSize": 6078,
+    "backupFile": "kargo_backup_2026-10-14T07-15-28-311Z.json",
+    "latestBackupFile": "kargo_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-14T07:15:28.288Z",
+    "productsCount": 5,
+    "sessionsCount": 0,
+    "sha256": "9d55cabc353a3f7a4f32d068a53426453b8dc5be5c383dbcd254d0c23cc0a8d5",
+    "fileSize": 6078,
+    "backupFile": "kargo_backup_2026-10-14T07-15-28-288Z.json",
+    "latestBackupFile": "kargo_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-14T07:15:28.105Z",
+    "productsCount": 5,
+    "sessionsCount": 0,
+    "sha256": "a51dfddd35a1b28cc492b0c6cc9504a44fadaa94594d5e9d9e3d93344b4d6db1",
+    "fileSize": 6078,
+    "backupFile": "kargo_backup_2026-10-14T07-15-28-104Z.json",
+    "latestBackupFile": "kargo_latest_backup.json"
+  },
+  {
     "timestamp": "2026-10-12T13:44:34.392Z",
     "productsCount": 5,
     "sessionsCount": 0,
