@@ -16,6 +16,11 @@ public enum SessionStatus: String, Codable, Sendable {
     case cancelled = "CANCELLED"
 }
 
+public enum FittingTier: String, Codable, Sendable {
+    case standard = "STANDARD"
+    case vipExpress = "VIP_EXPRESS"
+}
+
 public enum ItemFittingDecision: String, Codable, Sendable {
     case pending = "PENDING"
     case kept = "KEPT"
@@ -64,6 +69,8 @@ public struct DoorstepSettlement: Codable, Hashable, Sendable {
     public let totalPreAuthorized: Double
     public let finalChargedAmount: Double
     public let refundedAmount: Double
+    public let feeCharged: Double
+    public let feeWaived: Bool
     public let completedAt: Date
 
     public init(
@@ -71,12 +78,16 @@ public struct DoorstepSettlement: Codable, Hashable, Sendable {
         totalPreAuthorized: Double,
         finalChargedAmount: Double,
         refundedAmount: Double,
+        feeCharged: Double = 0,
+        feeWaived: Bool = true,
         completedAt: Date = Date()
     ) {
         self.receiptNumber = receiptNumber
         self.totalPreAuthorized = totalPreAuthorized
         self.finalChargedAmount = finalChargedAmount
         self.refundedAmount = refundedAmount
+        self.feeCharged = feeCharged
+        self.feeWaived = feeWaived
         self.completedAt = completedAt
     }
 }
@@ -84,39 +95,56 @@ public struct DoorstepSettlement: Codable, Hashable, Sendable {
 public struct DoorstepSession: Identifiable, Codable, Sendable {
     public let id: String
     public var status: SessionStatus
+    public var tier: FittingTier
     public var items: [TryBagItem]
     public let courier: Courier
     public let otpCode: String
     public let preAuthAmount: Double
+    public let fittingFeeIfAllReturned: Double
+    public let expressFee: Double
     public var fittingStartedAt: Date?
     public var settlement: DoorstepSettlement?
 
     public init(
         id: String = "ses-ios-\(UUID().uuidString.prefix(8))",
         status: SessionStatus = .dispatched,
+        tier: FittingTier = .standard,
         items: [TryBagItem],
         courier: Courier,
         otpCode: String = String(Int.random(in: 1000...9999)),
         preAuthAmount: Double,
+        fittingFeeIfAllReturned: Double = 149,
+        expressFee: Double = 99,
         fittingStartedAt: Date? = nil,
         settlement: DoorstepSettlement? = nil
     ) {
         self.id = id
         self.status = status
+        self.tier = tier
         self.items = items
         self.courier = courier
         self.otpCode = otpCode
         self.preAuthAmount = preAuthAmount
+        self.fittingFeeIfAllReturned = fittingFeeIfAllReturned
+        self.expressFee = expressFee
         self.fittingStartedAt = fittingStartedAt
         self.settlement = settlement
     }
 
     public var calculatedCharge: Double {
-        items.filter { $0.decision == .kept }.reduce(0) { $0 + $1.price }
+        let keptTotal = items.filter { $0.decision == .kept }.reduce(0) { $0 + $1.price }
+        if isAllDecided {
+            if keptTotal == 0 {
+                return min(preAuthAmount, fittingFeeIfAllReturned + (tier == .vipExpress ? expressFee : 0))
+            } else {
+                return keptTotal + (tier == .vipExpress ? expressFee : 0)
+            }
+        }
+        return keptTotal
     }
 
     public var calculatedRefund: Double {
-        preAuthAmount - calculatedCharge
+        max(0, preAuthAmount - calculatedCharge)
     }
 
     public var isAllDecided: Bool {

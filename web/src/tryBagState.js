@@ -53,36 +53,43 @@ export class TryBagState {
     this.items = [];
   }
 
-  getTotalPreAuthAmount() {
-    return this.items.reduce((sum, item) => sum + item.price, 0);
+  getTotalPreAuthAmount(tier = 'STANDARD', expressFee = 99) {
+    const itemsTotal = this.items.reduce((sum, item) => sum + item.price, 0);
+    return tier === 'VIP_EXPRESS' ? itemsTotal + expressFee : itemsTotal;
   }
 
   getItems() {
     return this.items;
   }
 
-  startDoorstepSession(customerDetails, courierInfo = null) {
+  startDoorstepSession(customerDetails, courierInfo = null, options = {}) {
     if (this.items.length === 0) {
       throw new Error('Deneme sepetiniz boş.');
     }
 
-    const preAuthAmount = this.getTotalPreAuthAmount();
+    const tier = options.tier || 'STANDARD';
+    const expressFee = tier === 'VIP_EXPRESS' ? (options.expressFee || 99) : 0;
+    const fittingFeeIfAllReturned = options.fittingFeeIfAllReturned || 149;
+    const preAuthAmount = this.getTotalPreAuthAmount(tier, expressFee);
     const sessionId = `ses-web-${Date.now()}`;
 
     this.activeSession = {
       id: sessionId,
       status: 'DISPATCHED', // DISPATCHED -> AT_DOOR -> FITTING -> COMPLETED
+      tier,
       customer: customerDetails,
       items: this.items.map(i => ({ ...i, decision: 'PENDING' })),
       courier: courierInfo || {
         name: 'Ahmet Yılmaz',
         phone: '0555 301 22 11',
         rating: 4.96,
-        vehicle: 'Elektrikli Kargo Scooter',
+        vehicle: tier === 'VIP_EXPRESS' ? 'VIP Elektrikli Moto-Kurye' : 'Elektrikli Kargo Scooter',
         plate: '34 KK 7810'
       },
       preAuthAmount,
-      fittingTimeRemainingSeconds: 15 * 60,
+      expressFee,
+      fittingFeeIfAllReturned,
+      fittingTimeRemainingSeconds: tier === 'VIP_EXPRESS' ? 30 * 60 : 15 * 60,
       createdAt: new Date().toISOString()
     };
 
@@ -113,11 +120,13 @@ export class TryBagState {
 
     let keptTotal = 0;
     let returnedTotal = 0;
+    let keptCount = 0;
     let pendingCount = 0;
 
     this.activeSession.items.forEach(item => {
       if (item.decision === 'KEPT') {
         keptTotal += item.price;
+        keptCount++;
       } else if (item.decision === 'RETURNED') {
         returnedTotal += item.price;
       } else {
@@ -125,12 +134,35 @@ export class TryBagState {
       }
     });
 
+    const allDecided = pendingCount === 0;
+    let toChargeAmount = 0;
+    let feeCharged = 0;
+    let feeWaived = false;
+
+    if (allDecided) {
+      if (keptCount === 0) {
+        feeCharged = this.activeSession.fittingFeeIfAllReturned + (this.activeSession.expressFee || 0);
+        feeWaived = false;
+        toChargeAmount = Math.min(feeCharged, this.activeSession.preAuthAmount);
+      } else {
+        feeWaived = true;
+        feeCharged = this.activeSession.expressFee || 0;
+        toChargeAmount = keptTotal + feeCharged;
+      }
+    } else {
+      toChargeAmount = keptTotal;
+    }
+
+    const toRefundAmount = Math.max(0, this.activeSession.preAuthAmount - toChargeAmount);
+
     return {
       preAuthAmount: this.activeSession.preAuthAmount,
-      toChargeAmount: keptTotal,
-      toRefundAmount: this.activeSession.preAuthAmount - keptTotal,
+      toChargeAmount,
+      toRefundAmount,
+      feeCharged,
+      feeWaived,
       pendingCount,
-      allDecided: pendingCount === 0
+      allDecided
     };
   }
 
