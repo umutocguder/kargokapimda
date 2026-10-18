@@ -21,6 +21,10 @@ public final class DoorstepSessionManager: ObservableObject {
         tryBag.reduce(0) { $0 + $1.price }
     }
 
+    public func totalPreAuthAmount(tier: FittingTier = .standard, expressFee: Double = 99) -> Double {
+        tier == .vipExpress ? totalBagPreAuth + expressFee : totalBagPreAuth
+    }
+
     public func addToTryBag(product: Product, variant: ProductVariant) {
         guard tryBag.count < maxBagLimit else {
             errorMessage = "En fazla \(maxBagLimit) parça deneme ürünü ekleyebilirsiniz."
@@ -61,16 +65,25 @@ public final class DoorstepSessionManager: ObservableObject {
         tryBag.removeAll()
     }
 
-    public func startSession(courier: Courier = MockDataService.sampleCourier) {
+    public func startSession(
+        courier: Courier = MockDataService.sampleCourier,
+        tier: FittingTier = .standard,
+        expressFee: Double = 99,
+        fittingFeeIfAllReturned: Double = 149
+    ) {
         guard !tryBag.isEmpty else {
             errorMessage = "Deneme sepetiniz boş."
             return
         }
 
+        let preAuth = totalPreAuthAmount(tier: tier, expressFee: expressFee)
         let session = DoorstepSession(
+            tier: tier,
             items: tryBag,
             courier: courier,
-            preAuthAmount: totalBagPreAuth
+            preAuthAmount: preAuth,
+            fittingFeeIfAllReturned: fittingFeeIfAllReturned,
+            expressFee: expressFee
         )
 
         self.activeSession = session
@@ -109,11 +122,19 @@ public final class DoorstepSessionManager: ObservableObject {
         let refund = session.calculatedRefund
         let receiptNo = "KP-\(Int.random(in: 10000000...99999999))"
 
+        let keptCount = session.items.filter { $0.decision == .kept }.count
+        let feeCharged = keptCount == 0 
+            ? (session.fittingFeeIfAllReturned + (session.tier == .vipExpress ? session.expressFee : 0))
+            : (session.tier == .vipExpress ? session.expressFee : 0)
+        let feeWaived = keptCount > 0
+
         let settlement = DoorstepSettlement(
             receiptNumber: receiptNo,
             totalPreAuthorized: session.preAuthAmount,
             finalChargedAmount: finalCharge,
-            refundedAmount: refund
+            refundedAmount: refund,
+            feeCharged: feeCharged,
+            feeWaived: feeWaived
         )
 
         session.status = .completed

@@ -29,3 +29,15 @@ export const PaymentStatus = Object.freeze({
   VOIDED: 'VOIDED',
   REFUNDED: 'REFUNDED'
 });
+
+export const FittingTier = Object.freeze({
+  STANDARD: 'STANDARD',
+  VIP_EXPRESS: 'VIP_EXPRESS'
+});
+
+export const MerchantTier = Object.freeze({
+  STARTER: 'STARTER',
+  BOUTIQUE: 'BOUTIQUE',
+  ENTERPRISE: 'ENTERPRISE'
+});
+
