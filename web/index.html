@@ -106,6 +106,12 @@
             </button>
           </div>
 
+          <!-- B2B Merchant Portal Link -->
+          <a href="merchant.html" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-xs" title="B2B Mağaza Portalı">
+            <span>💼</span>
+            <span data-i18n="merchantPortalBtn">Mağaza Girişi (B2B)</span>
+          </a>
+
           <!-- Active Session Quick Access -->
           <button id="activeSessionNavBtn" class="hidden items-center gap-2 bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2 rounded-full text-xs font-semibold hover:bg-amber-100 transition shadow-xs">
             <span class="w-2 h-2 rounded-full bg-amber-500 badge-pulse"></span>
@@ -300,8 +306,16 @@
           <span data-i18n="bag.preAuthLabel" class="text-slate-500">Kapıda Deneme Güvence Tutarı:</span>
           <span id="bagTotalPreAuth" class="font-extrabold text-slate-900 text-base">0 TL</span>
         </div>
-        <div data-i18n="bag.riskFreeBadge" class="text-[11px] text-slate-500 bg-white p-3 rounded-xl border border-slate-200">
-          🛡️ <strong>Sıfır Risk:</strong> Şimdi herhangi bir para çekilmez. Yalnızca kartınızda provizyon blokesi oluşturulur. Kapıda uymayan ürünleri kuryeye verdiğinizde blokeniz anında kalkar.
+        <div class="p-3 bg-sky-50 border border-sky-200 rounded-xl text-xs space-y-1.5">
+          <div class="flex items-center justify-between font-bold text-sky-950">
+            <span class="flex items-center gap-1">⚡ <span>VIP 60 Dk Express Kurye (+₺99)</span></span>
+            <input type="checkbox" id="vipExpressToggle" class="w-4 h-4 text-sky-600 rounded border-slate-300 focus:ring-sky-500 cursor-pointer">
+          </div>
+          <p class="text-[11px] text-sky-700">30 dakika prova süresi & özel ekspres moto-kurye filosu.</p>
+        </div>
+
+        <div class="text-[11px] text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 font-medium">
+          🛡️ <strong>Hizmet Bedeli Kalkanı:</strong> En az 1 parça satın alırsanız kapıda prova <strong>0 TL (ÜCRETSİZ)</strong>. Alım yapılmazsa ₺149 kurye bekleme bedeli uygulanır.
         </div>
 
         <div>
@@ -741,7 +755,13 @@
         });
       }
 
-      document.getElementById('bagTotalPreAuth').textContent = getCurrencyFormatted(bagState.getTotalPreAuthAmount());
+      const isVip = document.getElementById('vipExpressToggle')?.checked;
+      document.getElementById('bagTotalPreAuth').textContent = getCurrencyFormatted(bagState.getTotalPreAuthAmount(isVip ? 'VIP_EXPRESS' : 'STANDARD', 99));
+    }
+
+    const vipToggle = document.getElementById('vipExpressToggle');
+    if (vipToggle) {
+      vipToggle.addEventListener('change', updateBagUI);
     }
 
     function openBag() {
@@ -761,12 +781,17 @@
         return;
       }
 
+      const isVip = document.getElementById('vipExpressToggle')?.checked;
       const slot = document.getElementById('slotSelector').value;
       bagState.startDoorstepSession({
         name: 'Umut Öçgüder',
         phone: '0532 111 22 33',
         address: 'Levent Mah. Cömert Sok. No: 14 Beşiktaş / İstanbul',
         slot
+      }, null, {
+        tier: isVip ? 'VIP_EXPRESS' : 'STANDARD',
+        expressFee: 99,
+        fittingFeeIfAllReturned: 149
       });
 
       tryBagDrawer.classList.add('hidden');

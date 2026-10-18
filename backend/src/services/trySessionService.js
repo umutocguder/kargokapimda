@@ -4,7 +4,7 @@
  * Licensed under 11Hopem Proprietary License.
  */
 
-import { SessionStatus, ItemStatus } from '../models/types.js';
+import { SessionStatus, ItemStatus, FittingTier } from '../models/types.js';
 
 export class TrySessionService {
   constructor(catalogService, paymentService, courierService) {
@@ -19,7 +19,12 @@ export class TrySessionService {
     customerPhone,
     deliveryAddress,
     items, // Array of { productId, variantId }
-    requestedSlot = 'En Hızlı (30 Dakikada Kapında)'
+    requestedSlot = 'En Hızlı (30 Dakikada Kapında)',
+    tier = FittingTier.STANDARD,
+    merchantId = null,
+    minBasketAmount = 0,
+    fittingFeeIfAllReturned = 149,
+    expressCourierFee = 99
   }) {
     if (!items || items.length === 0) {
       throw new Error('At least one item must be selected for try-at-door session');
@@ -29,7 +34,7 @@ export class TrySessionService {
       throw new Error('Maximum 5 items can be requested in a single try-at-door session');
     }
 
-    let preAuthTotal = 0;
+    let itemsTotal = 0;
     const sessionItems = [];
 
     for (const item of items) {
@@ -43,7 +48,7 @@ export class TrySessionService {
         throw new Error(`Variant ${variant.size} for ${product.title} is out of stock`);
       }
 
-      preAuthTotal += product.price;
+      itemsTotal += product.price;
 
       sessionItems.push({
         id: `item-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
@@ -59,6 +64,14 @@ export class TrySessionService {
       });
     }
 
+    if (minBasketAmount > 0 && itemsTotal < minBasketAmount) {
+      throw new Error(`Minimum basket amount for try-at-door service is ₺${minBasketAmount}`);
+    }
+
+    const isVipExpress = tier === FittingTier.VIP_EXPRESS;
+    const applicableExpressFee = isVipExpress ? expressCourierFee : 0;
+    const preAuthTotal = itemsTotal + applicableExpressFee;
+
     const sessionId = `ses-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
     const courier = this.courierService.assignNearestCourier(deliveryAddress);
     const otpCode = this.courierService.generateDoorstepOtp();
@@ -66,9 +79,13 @@ export class TrySessionService {
     // Authorize hold on customer card
     const preAuthTx = this.paymentService.authorizeHold(sessionId, preAuthTotal);
 
+    const fittingDurationMinutes = isVipExpress ? 30 : 15;
+
     const session = {
       id: sessionId,
       status: SessionStatus.REQUESTED,
+      tier,
+      merchantId,
       customer: {
         name: customerName,
         phone: customerPhone,
@@ -80,7 +97,10 @@ export class TrySessionService {
       otpCode,
       preAuthTxId: preAuthTx.id,
       preAuthAmount: preAuthTotal,
-      fittingDurationMinutes: 15,
+      itemsTotal,
+      expressCourierFee: applicableExpressFee,
+      fittingFeeIfAllReturned,
+      fittingDurationMinutes,
       fittingStartedAt: null,
       fittingExpiresAt: null,
       settlement: null,
@@ -128,20 +148,36 @@ export class TrySessionService {
       throw new Error(`Session cannot be settled in state ${session.status}`);
     }
 
-    let finalChargedAmount = 0;
+    let keptMerchandiseTotal = 0;
     const keptItems = [];
     const returnedItems = [];
 
     session.items.forEach(item => {
       if (keptVariantIds.includes(item.variantId) || keptVariantIds.includes(item.id)) {
         item.status = ItemStatus.KEPT;
-        finalChargedAmount += item.price;
+        keptMerchandiseTotal += item.price;
         keptItems.push(item);
       } else {
         item.status = ItemStatus.RETURNED;
         returnedItems.push(item);
       }
     });
+
+    let finalChargedAmount = 0;
+    let feeCharged = 0;
+    let feeWaived = false;
+
+    if (keptItems.length === 0) {
+      // Customer did not keep anything: charge fitting fee + any express courier fee
+      feeCharged = session.fittingFeeIfAllReturned + (session.expressCourierFee || 0);
+      feeWaived = false;
+      finalChargedAmount = Math.min(feeCharged, session.preAuthAmount);
+    } else {
+      // Customer kept at least 1 item: fitting fee is WAIVED (0 TRY)
+      feeWaived = true;
+      feeCharged = session.expressCourierFee || 0;
+      finalChargedAmount = keptMerchandiseTotal + feeCharged;
+    }
 
     const paymentResult = this.paymentService.settlePayment(sessionId, finalChargedAmount);
 
@@ -151,6 +187,13 @@ export class TrySessionService {
       keptItemsCount: keptItems.length,
       returnedItemsCount: returnedItems.length,
       totalPreAuthorized: session.preAuthAmount,
+      itemsTotal: session.itemsTotal,
+      keptMerchandiseTotal,
+      feeCharged,
+      feeWaived,
+      expressCourierFee: session.expressCourierFee || 0,
+      tier: session.tier,
+      merchantId: session.merchantId,
       finalChargedAmount,
       refundedAmount: paymentResult.releasedAmount,
       keptItems,

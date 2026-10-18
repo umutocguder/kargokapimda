@@ -75,6 +75,43 @@ describe('TryBagState Client Logic Tests', () => {
     const completed = bag.completeSession();
     assert.strictEqual(completed.status, 'COMPLETED');
     assert.strictEqual(completed.settlement.toChargeAmount, 3000);
+    assert.strictEqual(completed.settlement.feeWaived, true);
+    assert.strictEqual(completed.settlement.feeCharged, 0);
     assert.strictEqual(bag.getItems().length, 0); // Bag cleared
   });
+
+  test('should charge fitting fee when customer returns all items at doorstep', () => {
+    const bag = new TryBagState();
+    bag.addItem(dummyProduct, { id: 'v-s', size: 'S', color: 'Camel' });
+
+    const session = bag.startDoorstepSession({ name: 'Zeynep', phone: '0533' }, null, { fittingFeeIfAllReturned: 149 });
+    bag.markDoorstepArrived();
+
+    bag.setItemDecision(session.items[0].id, 'RETURNED');
+    const live = bag.calculateLiveSettlement();
+
+    assert.strictEqual(live.toChargeAmount, 149);
+    assert.strictEqual(live.toRefundAmount, 3000 - 149);
+    assert.strictEqual(live.feeWaived, false);
+    assert.strictEqual(live.feeCharged, 149);
+
+    const completed = bag.completeSession();
+    assert.strictEqual(completed.settlement.toChargeAmount, 149);
+  });
+
+  test('should configure VIP Express tier with express fee and 30-min window', () => {
+    const bag = new TryBagState();
+    bag.addItem(dummyProduct, { id: 'v-s', size: 'S', color: 'Camel' });
+
+    const session = bag.startDoorstepSession(
+      { name: 'VIP Customer', phone: '0532' },
+      null,
+      { tier: 'VIP_EXPRESS', expressFee: 99 }
+    );
+
+    assert.strictEqual(session.tier, 'VIP_EXPRESS');
+    assert.strictEqual(session.preAuthAmount, 3000 + 99);
+    assert.strictEqual(session.fittingTimeRemainingSeconds, 30 * 60);
+  });
 });
+

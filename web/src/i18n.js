@@ -9,6 +9,7 @@ export const TRANSLATIONS = {
     announcement: "TÜRKİYE'DE İLK: Farklı bedenleri kapına getiriyoruz. 15 dakika aynada dene, sadece uyanı öde!",
     brandSubtitle: "Kapında Dene • 11hopem",
     searchPlaceholder: "Marka, elbise, kaban, ayakkabı veya beden ara...",
+    merchantPortalBtn: "Mağaza Girişi (B2B)",
     activeSessionBtn: "Canlı Deneme Seansı",
     tryBagBtn: "Deneme Sepetim",
     categories: {
@@ -113,6 +114,7 @@ export const TRANSLATIONS = {
     announcement: "FIRST IN TURKEY: We bring multiple sizes to your door. Try for 15 minutes, pay only for what fits!",
     brandSubtitle: "Try Before You Buy • 11hopem",
     searchPlaceholder: "Search brand, dress, coat, shoes or size...",
+    merchantPortalBtn: "Merchant Portal (B2B)",
     activeSessionBtn: "Live Fitting Session",
     tryBagBtn: "Try Bag",
     categories: {
