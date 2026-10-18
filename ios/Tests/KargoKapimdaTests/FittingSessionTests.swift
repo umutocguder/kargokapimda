@@ -93,8 +93,39 @@ final class FittingSessionTests: XCTestCase {
         XCTAssertEqual(settlement?.finalChargedAmount, 3450)
         XCTAssertEqual(settlement?.refundedAmount, 3450)
         XCTAssertEqual(settlement?.totalPreAuthorized, 6900)
+        XCTAssertEqual(settlement?.feeWaived, true)
+        XCTAssertEqual(settlement?.feeCharged, 0)
         XCTAssertTrue(settlement!.receiptNumber.starts(with: "KP-"))
         XCTAssertEqual(manager.activeSession?.status, .completed)
         XCTAssertEqual(manager.tryBag.count, 0) // Bag reset
     }
+
+    func testDoorstepSettlementAllReturnedChargesFittingFee() {
+        let manager = DoorstepSessionManager()
+        manager.addToTryBag(product: coatProduct, variant: coatProduct.variants[0]) // 3450 TL
+        manager.startSession()
+
+        let otp = manager.activeSession!.otpCode
+        _ = manager.courierArrived(otp: otp)
+
+        let items = manager.activeSession!.items
+        manager.setItemDecision(itemId: items[0].id, decision: .returned)
+
+        let settlement = manager.completeSettlement()
+        XCTAssertNotNil(settlement)
+        XCTAssertEqual(settlement?.finalChargedAmount, 149)
+        XCTAssertEqual(settlement?.refundedAmount, 3450 - 149)
+        XCTAssertEqual(settlement?.feeWaived, false)
+        XCTAssertEqual(settlement?.feeCharged, 149)
+    }
+
+    func testVipExpressSessionTier() {
+        let manager = DoorstepSessionManager()
+        manager.addToTryBag(product: coatProduct, variant: coatProduct.variants[0]) // 3450 TL
+        manager.startSession(tier: .vipExpress, expressFee: 99)
+
+        XCTAssertEqual(manager.activeSession?.tier, .vipExpress)
+        XCTAssertEqual(manager.activeSession?.preAuthAmount, 3450 + 99)
+    }
 }
+
