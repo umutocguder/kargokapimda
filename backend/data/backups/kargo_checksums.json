@@ -1,5 +1,41 @@
 [
   {
+    "timestamp": "2026-10-28T17:59:40.718Z",
+    "productsCount": 5,
+    "sessionsCount": 0,
+    "sha256": "2c10c4cb2176e3be4b1f662747ef4d337126e46608c2488ada8c41b48180ff25",
+    "fileSize": 6078,
+    "backupFile": "kargo_backup_2026-10-28T17-59-40-718Z.json",
+    "latestBackupFile": "kargo_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-28T17:59:40.685Z",
+    "productsCount": 5,
+    "sessionsCount": 0,
+    "sha256": "77c8959b282815d2c44237e19db9ff6eecc175ec57b181d8dc8bf1dcacbf5435",
+    "fileSize": 6078,
+    "backupFile": "kargo_backup_2026-10-28T17-59-40-680Z.json",
+    "latestBackupFile": "kargo_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-28T17:59:40.645Z",
+    "productsCount": 5,
+    "sessionsCount": 0,
+    "sha256": "c7c36671ef091bb173c7bac34aba4b3f0d3832e18f758986c80e8b9b24e6b698",
+    "fileSize": 6078,
+    "backupFile": "kargo_backup_2026-10-28T17-59-40-645Z.json",
+    "latestBackupFile": "kargo_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-28T17:59:40.198Z",
+    "productsCount": 5,
+    "sessionsCount": 0,
+    "sha256": "72c207deee24376edc97591b1a5e4ea3581cba6ff066463c5c420133010c0a96",
+    "fileSize": 6078,
+    "backupFile": "kargo_backup_2026-10-28T17-59-40-197Z.json",
+    "latestBackupFile": "kargo_latest_backup.json"
+  },
+  {
     "timestamp": "2026-10-28T17:57:18.046Z",
     "productsCount": 5,
     "sessionsCount": 0,
@@ -231,42 +267,6 @@
     "sha256": "7fa7e99f32bf13d0dfb13aacb8709a52fefc44f2c13c0c387e920c3df0be47f6",
     "fileSize": 6078,
     "backupFile": "kargo_backup_2026-10-18T20-14-03-225Z.json",
-    "latestBackupFile": "kargo_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-18T20:14:03.198Z",
-    "productsCount": 5,
-    "sessionsCount": 0,
-    "sha256": "64acf58cc1c89c63fbbc4d159894293caabdf226fe4872a6f50392226187b966",
-    "fileSize": 6078,
-    "backupFile": "kargo_backup_2026-10-18T20-14-03-198Z.json",
-    "latestBackupFile": "kargo_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-18T20:14:03.006Z",
-    "productsCount": 5,
-    "sessionsCount": 0,
-    "sha256": "843c97958c1cf7cf87336c9f80a49b4dd39b420584ecfd4a77424d4ef2428509",
-    "fileSize": 6078,
-    "backupFile": "kargo_backup_2026-10-18T20-14-03-005Z.json",
-    "latestBackupFile": "kargo_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-18T19:59:06.062Z",
-    "productsCount": 5,
-    "sessionsCount": 0,
-    "sha256": "e06194f33090f4feaa1ffc4a4f3e9806d8e6bc498399e24e830e93f0c237a767",
-    "fileSize": 6078,
-    "backupFile": "kargo_backup_2026-10-18T19-59-06-061Z.json",
-    "latestBackupFile": "kargo_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-18T19:59:06.042Z",
-    "productsCount": 5,
-    "sessionsCount": 0,
-    "sha256": "98f676dfde0ef0660c789a211f52a753a3a884b7d205e2d49d909ebc3d93175e",
-    "fileSize": 6078,
-    "backupFile": "kargo_backup_2026-10-18T19-59-06-041Z.json",
     "latestBackupFile": "kargo_latest_backup.json"
   }
 ]
