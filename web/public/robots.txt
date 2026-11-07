@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kargokapimda.vercel.app/sitemap.xml
+Sitemap: https://kargo.11hopem.com/sitemap.xml
