@@ -3,7 +3,7 @@
 
 > Trendyol konseptinde, müşterilerin beğendikleri ürünleri (farklı beden ve renkleriyle) kapılarına kadar getirtip, kurye beklerken deneyerek sadece beğendiklerini anında satın alabildikleri, uymayanları kapıda kuryeye geri teslim ettikleri yeni nesil e-ticaret platformu.
 
-- **Canlı Web Vitrini:** [https://kargokapimda.vercel.app](https://kargokapimda.vercel.app) (Vercel Otomatik CI/CD)
+- **Canlı Web Vitrini:** [https://kargo.11hopem.com](https://kargo.11hopem.com) (Vercel Otomatik CI/CD)
 - **GitHub Uzak Depo:** `https://github.com/umutocguder/kargokapimda` (Private)
 
 ---
@@ -47,5 +47,5 @@ npm start      # Web arayüzünü yerelde aç (veya Vercel dağıtımı)
 
 ## 🔒 Kalite ve Lisans
 
-- **Mühendislik:** [11Hopem](https://11hopem-software.vercel.app)
+- **Mühendislik:** [11Hopem](https://11hopem.com)
 - **Telif Hakkı:** Copyright (c) 2026 11hopem. All rights reserved.

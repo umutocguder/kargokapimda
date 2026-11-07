@@ -143,7 +143,7 @@
           Kodu Kopyala
         </button>
         <pre><code class="text-sky-300">&lt;!-- 1. Kargo Kapımda SDK Script (head veya body sonuna ekleyin) --&gt;</code>
-&lt;script src="https://kargokapimda.vercel.app/embed.js" data-merchant-id="mch_boutique_01" async&gt;&lt;/script&gt;
+&lt;script src="https://kargo.11hopem.com/embed.js" data-merchant-id="mch_boutique_01" async&gt;&lt;/script&gt;
 
 <code class="text-sky-300">&lt;!-- 2. Ürün Detay Sayfasındaki Satın Al Butonunun Altına Ekleyin --&gt;</code>
 &lt;div id="kargo-kapimda-widget"
@@ -304,7 +304,7 @@
   <script>
     // Copy Embed script helper
     document.getElementById('btn-copy-embed').addEventListener('click', () => {
-      const code = `<script src="https://kargokapimda.vercel.app/embed.js" data-merchant-id="mch_boutique_01" async><\/script>\n<div id="kargo-kapimda-widget" data-product-id="{{ product.id }}" data-product-title="{{ product.title }}" data-product-price="{{ product.price }}" data-sizes="S,M,L,XL"></div>`;
+      const code = `<script src="https://kargo.11hopem.com/embed.js" data-merchant-id="mch_boutique_01" async><\/script>\n<div id="kargo-kapimda-widget" data-product-id="{{ product.id }}" data-product-title="{{ product.title }}" data-product-price="{{ product.price }}" data-sizes="S,M,L,XL"></div>`;
       navigator.clipboard.writeText(code);
       const btn = document.getElementById('btn-copy-embed');
       btn.textContent = 'Kopyalandı! ✓';

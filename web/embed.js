@@ -12,7 +12,7 @@
   }
 
   const DEFAULT_CONFIG = {
-    apiBaseUrl: window.location.origin || 'https://kargokapimda.vercel.app',
+    apiBaseUrl: window.location.origin || 'https://kargo.11hopem.com',
     merchantId: 'mch_boutique_01',
     themeColor: '#0ea5e9',
     lang: 'tr'
