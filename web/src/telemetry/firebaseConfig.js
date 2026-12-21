@@ -5,7 +5,6 @@
  */
 
 export const FIREBASE_ECOSYSTEM_CONFIG = {
-  account: 'info@example.com',
   projectId: 'hopem-software-cloud',
   projectNumber: '691994382715',
   apiKey: 'removed',
