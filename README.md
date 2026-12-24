@@ -1,5 +1,5 @@
 <!-- Created by 11Hopem -->
-# Kargo Kapımda — "Kapında Dene" E-Ticaret Ekosistemi
+# 11Doors — "Kapında Dene" E-Ticaret Ekosistemi
 
 > Trendyol konseptinde, müşterilerin beğendikleri ürünleri (farklı beden ve renkleriyle) kapılarına kadar getirtip, kurye beklerken deneyerek sadece beğendiklerini anında satın alabildikleri, uymayanları kapıda kuryeye geri teslim ettikleri yeni nesil e-ticaret platformu.
 
