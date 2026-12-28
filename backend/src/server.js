@@ -10,5 +10,5 @@ const PORT = process.env.PORT || 3001;
 const { server } = createApp();
 
 server.listen(PORT, () => {
-  console.log(`[Kargo Kapımda API] Server listening on http://localhost:${PORT}`);
+  console.log(`[11Doors API] Server listening on http://localhost:${PORT}`);
 });

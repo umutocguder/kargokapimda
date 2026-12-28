@@ -15,7 +15,7 @@ import { PaymentService } from '../src/services/paymentService.js';
 import { CourierService } from '../src/services/courierService.js';
 import { BackupService, LATEST_BACKUP_PATH, CHECKSUM_LOG_PATH } from '../src/services/backupService.js';
 
-test('Kargo Kapımda Backend Data Backup - creation, integrity, and restoration', () => {
+test('11Doors Backend Data Backup - creation, integrity, and restoration', () => {
   const catalog = new CatalogService();
   const payment = new PaymentService();
   const courier = new CourierService();

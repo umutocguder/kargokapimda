@@ -8,10 +8,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kargo Kapımda — B2B Mağaza & Ortaklık Portalı (Merchant Dashboard)</title>
+  <title>11Doors — B2B Mağaza & Ortaklık Portalı (Merchant Dashboard)</title>
   <meta name="description" content="E-ticaret markaları ve butikler için kapıda prova, iade önleme analitiği ve tek satırlık Shopify/İkas entegrasyonu.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // 11Hopem palette: night purple and silver.
+    const neutral = { 50: '#f6f5fa', 100: '#eceaf3', 200: '#dcd8e8', 300: '#c9c4db', 400: '#756c99', 500: '#6f6695', 600: '#5a5180', 700: '#453c69', 800: '#372d57', 900: '#2b2147', 950: '#1f1735' };
+    const accent = { 50: '#f6f5fa', 100: '#eceaf3', 200: '#dcd8e8', 300: '#c9c4db', 400: '#756c99', 500: '#6f6695', 600: '#2b2147', 700: '#1f1735', 800: '#1f1735', 900: '#2b2147', 950: '#1f1735' };
+    tailwind.config = { ...tailwind.config, theme: { ...tailwind.config?.theme, extend: { ...tailwind.config?.theme?.extend, fontFamily: { sans: ['Archivo', 'system-ui', 'sans-serif'] }, colors: { ...tailwind.config?.theme?.extend?.colors, slate: neutral, gray: neutral, orange: accent, amber: accent, yellow: accent, sky: accent, cyan: accent, indigo: accent, violet: accent, purple: accent, blue: accent } } } };
+  </script>
+  <style>
+    @font-face { font-family: Archivo; font-weight: 400 800; font-display: swap; src: url(/fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: Archivo; font-weight: 400 800; font-display: swap; src: url(/fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    body { font-family: Archivo, system-ui, sans-serif; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen">
   <!-- Top Navigation -->
@@ -23,7 +34,7 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-extrabold text-lg tracking-tight text-slate-900">Kargo Kapımda</span>
+            <span class="font-extrabold text-lg tracking-tight text-slate-900">11Doors</span>
             <span class="bg-sky-100 text-sky-800 text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">B2B Portal</span>
           </div>
           <p class="text-[11px] text-slate-500 hidden sm:block">Try Before You Buy • Mağaza & İade Tasarrufu Paneli</p>
@@ -142,7 +153,7 @@
         <button id="btn-copy-embed" class="absolute top-4 right-4 bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-sans font-bold px-3 py-1 rounded-md transition shadow">
           Kodu Kopyala
         </button>
-        <pre><code class="text-sky-300">&lt;!-- 1. Kargo Kapımda SDK Script (head veya body sonuna ekleyin) --&gt;</code>
+        <pre><code class="text-sky-300">&lt;!-- 1. 11Doors SDK Script (head veya body sonuna ekleyin) --&gt;</code>
 &lt;script src="https://kargo.11hopem.com/embed.js" data-merchant-id="mch_boutique_01" async&gt;&lt;/script&gt;
 
 <code class="text-sky-300">&lt;!-- 2. Ürün Detay Sayfasındaki Satın Al Butonunun Altına Ekleyin --&gt;</code>
@@ -295,7 +306,7 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
-    <p>Created by 11hopem (11 Hopem Software Ltd. Şti.) • Kargo Kapımda B2B Ecosystem</p>
+    <p>Created by 11hopem (11 Hopem Software Ltd. Şti.) • 11Doors B2B Ecosystem</p>
   </footer>
 
   <!-- Include Embed SDK for live preview -->

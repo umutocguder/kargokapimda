@@ -1,7 +1,7 @@
 {
   "name": "kargokapimda",
   "version": "1.0.0",
-  "description": "Kargo Kapımda — Kapında Dene E-Ticaret Ekosistemi (Backend, Web ve Native iOS)",
+  "description": "11Doors — Kapında Dene E-Ticaret Ekosistemi (Backend, Web ve Native iOS)",
   "private": true,
   "scripts": {
     "test": "npm --prefix backend test && npm --prefix web test && (cd ios && swift test)",

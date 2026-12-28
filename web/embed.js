@@ -14,7 +14,7 @@
   const DEFAULT_CONFIG = {
     apiBaseUrl: window.location.origin || 'https://kargo.11hopem.com',
     merchantId: 'mch_boutique_01',
-    themeColor: '#0ea5e9',
+    themeColor: '#6e6393',
     lang: 'tr'
   };
 
@@ -39,7 +39,7 @@
           align-items: center;
           justify-content: center;
           gap: 8px;
-          background: linear-gradient(135deg, #0284c7, #0369a1);
+          background: linear-gradient(135deg, #2b2245, #2b2245);
           color: #ffffff;
           font-family: system-ui, -apple-system, sans-serif;
           font-size: 14px;
@@ -48,19 +48,19 @@
           border-radius: 12px;
           border: none;
           cursor: pointer;
-          box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+          box-shadow: 0 4px 14px rgba(43, 34, 69, 0.35);
           transition: all 0.2s ease;
           margin-top: 8px;
         }
         .kk-try-button:hover {
-          background: linear-gradient(135deg, #0369a1, #075985);
+          background: linear-gradient(135deg, #2b2245, #2b2245);
           transform: translateY(-1px);
-          box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
+          box-shadow: 0 6px 20px rgba(43, 34, 69, 0.45);
         }
         .kk-modal-overlay {
           position: fixed;
           inset: 0;
-          background: rgba(15, 23, 42, 0.7);
+          background: rgba(43, 34, 69, 0.7);
           backdrop-filter: blur(4px);
           z-index: 999999;
           display: flex;
@@ -76,7 +76,7 @@
           padding: 24px;
           box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
           font-family: system-ui, -apple-system, sans-serif;
-          color: #0f172a;
+          color: #2b2245;
           position: relative;
         }
       `;
@@ -118,30 +118,30 @@
               <span style="font-size:20px;">⚡</span>
               <h3 style="margin:0; font-size:18px; font-weight:700;">${isEn ? 'Try at Doorstep' : 'Kapında Prova'}</h3>
             </div>
-            <button id="kk-close-btn" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748b;">✕</button>
+            <button id="kk-close-btn" style="background:none; border:none; font-size:20px; cursor:pointer; color:#756b99;">✕</button>
           </div>
-          <p style="font-size:13px; color:#475569; margin-bottom:16px;">
+          <p style="font-size:13px; color:#564c78; margin-bottom:16px;">
             ${isEn
               ? 'Select 2 or 3 sizes. Courier brings all of them to your door and waits 15 minutes while you try in front of your mirror!'
               : '2 veya 3 beden seçin. Kurye hepsini kapınıza getirir, aynanızda denerken 15 dakika bekler; sadece uyanı alırsınız!'}
           </p>
-          <div style="background:#f8fafc; padding:12px; border-radius:12px; margin-bottom:16px;">
+          <div style="background:#faf9fc; padding:12px; border-radius:12px; margin-bottom:16px;">
             <div style="font-weight:600; font-size:14px;">${product.title}</div>
-            <div style="color:#0284c7; font-weight:700; font-size:15px; margin-top:4px;">₺${product.price.toLocaleString('tr-TR')}</div>
+            <div style="color:#2b2245; font-weight:700; font-size:15px; margin-top:4px;">₺${product.price.toLocaleString('tr-TR')}</div>
           </div>
           <div style="margin-bottom:16px;">
-            <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:6px;">
+            <label style="display:block; font-size:12px; font-weight:600; color:#423961; margin-bottom:6px;">
               ${isEn ? 'Select Sizes to Try (Max 3):' : 'Denecek Bedenleri Seçin (En fazla 3):'}
             </label>
             <div style="display:flex; gap:8px; flex-wrap:wrap;" id="kk-size-options">
               ${product.sizes.map(s => `
-                <label style="display:inline-flex; align-items:center; gap:6px; background:#f1f5f9; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600;">
+                <label style="display:inline-flex; align-items:center; gap:6px; background:#f5f4f9; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600;">
                   <input type="checkbox" name="kk-size" value="${s.trim()}"> ${s.trim()}
                 </label>
               `).join('')}
             </div>
           </div>
-          <div style="background:#eff6ff; border-left:4px solid #0284c7; padding:10px 12px; border-radius:6px; font-size:12px; color:#1e40af; margin-bottom:18px;">
+          <div style="background:#f5f4fa; border-left:4px solid #2b2245; padding:10px 12px; border-radius:6px; font-size:12px; color:#2b2245; margin-bottom:18px;">
             ${isEn 
               ? '🛡️ Fitting Fee Protection: Fitting is 100% FREE if you purchase at least 1 item.' 
               : '🛡️ Güvence Kalkanı: En az 1 parça satın alırsanız kapıda prova 0 TL (ÜCRETSİZ) dir.'}
@@ -168,7 +168,7 @@
           <div class="kk-modal-card" style="text-align:center; padding:32px 24px;">
             <div style="font-size:48px; margin-bottom:12px;">🎉</div>
             <h3 style="font-size:20px; font-weight:700; margin-bottom:8px;">${isEn ? 'Courier Dispatched!' : 'Kuryeniz Yola Çıktı!'}</h3>
-            <p style="font-size:14px; color:#475569; margin-bottom:20px;">
+            <p style="font-size:14px; color:#564c78; margin-bottom:20px;">
               ${isEn 
                 ? `Sizes (${checked.join(', ')}) are on the way to your door with live tracking.` 
                 : `Seçtiğiniz bedenler (${checked.join(', ')}) kurye ile kapınıza yönlendirildi.`}

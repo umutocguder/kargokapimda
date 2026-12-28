@@ -20,7 +20,7 @@ public struct CatalogView: View {
                 VStack(spacing: 4) {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Kargo Kapımda")
+                            Text("11Doors")
                                 .font(.system(size: 22, weight: .black))
                                 .foregroundColor(.primary)
                             Text("Kapında Dene, Beğendiğini Al")

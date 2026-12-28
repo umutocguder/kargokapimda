@@ -73,7 +73,7 @@ export function createApp() {
       if (req.method === 'GET' && (pathname === '/health' || pathname === '/api/health')) {
         return sendJson(200, {
           status: 'ok',
-          service: 'Kargo Kapimda Core Backend API',
+          service: '11Doors Core Backend API',
           version: '1.0.0',
           timestamp: new Date().toISOString()
         });

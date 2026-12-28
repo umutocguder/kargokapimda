@@ -21,8 +21,8 @@ try {
 
   const meta = backup.createBackup();
   const valid = backup.verifyDataIntegrity();
-  console.log(`[Kargo Kapımda Backup Success] File: ${meta.backupFile}, Products: ${meta.productsCount}, Size: ${meta.fileSize} bytes, Verified: ${valid}`);
+  console.log(`[11Doors Backup Success] File: ${meta.backupFile}, Products: ${meta.productsCount}, Size: ${meta.fileSize} bytes, Verified: ${valid}`);
 } catch (err) {
-  console.error('[Kargo Kapımda Backup Error]:', err.message);
+  console.error('[11Doors Backup Error]:', err.message);
   process.exit(1);
 }

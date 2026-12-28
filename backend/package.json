@@ -1,7 +1,7 @@
 {
   "name": "@kargokapimda/backend",
   "version": "1.0.0",
-  "description": "Kargo Kapimda Core Backend API - Try Before You Buy Doorstep Fitting Session Engine",
+  "description": "11Doors Core Backend API - Try Before You Buy Doorstep Fitting Session Engine",
   "main": "src/server.js",
   "type": "module",
   "scripts": {
