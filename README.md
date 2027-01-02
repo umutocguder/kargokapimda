@@ -1,53 +1,53 @@
 <!-- Created by 11Hopem -->
-# 11Doors — "Kapında Dene" E-Ticaret Ekosistemi
+# 11Doors
 
-> Trendyol konseptinde, müşterilerin beğendikleri ürünleri (farklı beden ve renkleriyle) kapılarına kadar getirtip, kurye beklerken deneyerek sadece beğendiklerini anında satın alabildikleri, uymayanları kapıda kuryeye geri teslim ettikleri yeni nesil e-ticaret platformu.
+Kıyafeti kapıda deneyip yalnız beğendiğini alma. Müşteri arada kaldığı bedenleri birlikte ister, kurye beklerken dener, uymayanı geri verir.
 
-- **Canlı Web Vitrini:** [https://kargo.11hopem.com](https://kargo.11hopem.com) (Vercel Otomatik CI/CD)
-- **GitHub Uzak Depo:** `https://github.com/umutocguder/kargokapimda` (Private)
+- **Site:** [11doors.11hopem.com](https://11doors.11hopem.com) (eski adres `kargo.11hopem.com` da açık)
+- **Mağazalar için:** [11doors.11hopem.com/merchant](https://11doors.11hopem.com/merchant)
 
----
+## Bugün çalışan
 
-## 🚀 Katmanlar ve Proje Yapısı
+| Parça | Durum |
+|---|---|
+| Örnek deneme (ana sayfa) | Beden seçimi, kapıda süre, al ya da geri ver, hesap. Gerçek sipariş ve ödeme yok. |
+| Mağaza düğmesi (`web/embed.js`) | Ürün sayfasına eklenir, seçilen bedenleri mağazanın sayfasına verir. |
+| Maliyet hesabı | Mağazanın kendi sayılarıyla iade ve kapıda deneme karşılaştırması. |
+| `backend/` | Deneme oturumu, kurye, ön ödeme ve mağaza servisleri; yalnız yerelde ve testlerde çalışır. |
+| `ios/` | SwiftUI uygulama taslağı, mağazada değil. |
 
-Proje 3 ana katmandan oluşmaktadır:
+Gerçek bir mağaza, kurye firması ve ödeme kuruluşu henüz bağlı değil.
 
+## Mağaza düğmesi
+
+```html
+<script src="https://11doors.11hopem.com/embed.js" defer></script>
+<eleven-doors name="Uzun yün kaban" price="3450" sizes="S,M,L" max="3" minutes="15"></eleven-doors>
+<script>
+  addEventListener('11doors:sizes', (event) => {
+    event.preventDefault();
+    addToCart(event.detail.name, event.detail.sizes);
+  });
+</script>
 ```
-kargokapimda/
-├── backend/          # Node.js & TypeScript REST Core API, Seans Motoru, Ödeme ve Kurye Yönetimi
-├── web/              # Responsive Web Vitrini, "Kapında Dene" Çoklu Beden Seçici, Canlı Deneme Oturumu
-└── ios/              # Native Swift & SwiftUI iOS Uygulaması, MVVM, Canlı Kurye & Deneme Takibi
-```
 
----
+`min-price` ucuz üründe düğmeyi gizler, `fee` hiçbir şey alınmazsa istenecek bedeli yazar. Sayfa olayı `preventDefault()` ile karşılamazsa müşteri seçiminin gönderilmediğini görür.
 
-## 🛠️ Kurulum ve Çalıştırma
+## Çalıştırma
 
-### 1. Backend
 ```bash
-cd backend
-npm install
-npm test       # Testleri koştur
-npm start      # API sunucusunu başlat
+npm run test:web
+npm run test:backend
+npm run test:ios
+npm run start:web
 ```
 
-### 2. Web Storefront
-```bash
-cd web
-npm install
-npm test       # Web mantık testlerini koştur
-npm start      # Web arayüzünü yerelde aç (veya Vercel dağıtımı)
-```
+Cloudflare Pages `web/` klasörünü `master` dalından yayınlar. `web/brand.css`, `web/brand.js` ve `web/tests/brand.test.js` bütün 11 ürünlerinde aynıdır; `11hopem-software/design/brand` içinde değiştirilir. Sunucu kayıtları için `FIREBASE_API_KEY` ortam değişkeni gerekir, yoksa hiçbir şey gönderilmez.
 
-### 3. iOS Uygulaması
-- `ios/KargoKapimda.xcodeproj` veya Swift dosyalarını Xcode ile açınız.
-- `Cmd + R` ile simülatörde çalıştırınız.
+## Lisanslar
 
----
+Yazı tipi Archivo, SIL Open Font License ([web/fonts/LICENSE.txt](web/fonts/LICENSE.txt)). Çizimler 11Hopem'indir, stok fotoğraf yoktur.
 
-## 🔒 Kalite ve Lisans
-
-- **Mühendislik:** [11Hopem](https://11hopem.com)
-- **Telif Hakkı:** Copyright (c) 2026 11hopem. All rights reserved.
+Copyright (c) 2026–2027 11Hopem. Bütün hakları saklıdır.
 
 <a href="https://11hopem.com"><picture><source media="(prefers-color-scheme: dark)" srcset="web/assets/11hopem-on-dark.svg"><img src="web/assets/11hopem-on-light.svg" alt="Created by 11Hopem" width="194"></picture></a>

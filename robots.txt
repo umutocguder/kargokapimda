@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://kargo.11hopem.com/sitemap.xml

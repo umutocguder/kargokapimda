@@ -1,7 +1,7 @@
 {
   "name": "@kargokapimda/web",
   "version": "1.0.0",
-  "description": "11Doors Web Storefront - Trendyol Style Try Before You Buy Experience",
+  "description": "11Doors website: a sample try-at-the-door trial and the button for shops",
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
@@ -11,9 +11,8 @@
     "try-before-you-buy",
     "kapinda-dene",
     "e-commerce",
-    "trendyol-concept",
     "11hopem"
   ],
-  "author": "11hopem",
+  "author": "11Hopem",
   "license": "Proprietary"
 }

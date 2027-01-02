@@ -1,117 +1,79 @@
 /**
  * Created by 11Hopem
- * Copyright (c) 2026 11hopem. All rights reserved.
- * Licensed under 11Hopem Proprietary License.
  */
-
-import { test, describe } from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TryBagState } from '../src/tryBagState.js';
+import { PRODUCTS } from '../src/products.js';
+import { TEXTS } from '../src/i18n.js';
+import { RULES, TryBagState } from '../src/tryBagState.js';
 
-describe('TryBagState Client Logic Tests', () => {
-  const dummyProduct = {
-    id: 'p-100',
-    title: 'Kaşmir Kaban',
-    brand: 'Maison Blanc',
-    price: 3000,
-    originalPrice: 4000,
-    images: ['https://example.com/coat.jpg'],
-    maxTryQtyPerItem: 3
-  };
+const coat = { id: 'coat', price: 3000, limit: 3 };
+const filled = (...sizes) => {
+  const bag = new TryBagState();
+  for (const size of sizes) bag.addItem(coat, size);
+  return bag;
+};
 
-  test('should allow adding multiple sizes of same product up to item limit', () => {
-    const bag = new TryBagState();
-    bag.addItem(dummyProduct, { id: 'v-s', size: 'S', color: 'Camel' });
-    bag.addItem(dummyProduct, { id: 'v-m', size: 'M', color: 'Camel' });
-
-    assert.strictEqual(bag.getItems().length, 2);
-    assert.strictEqual(bag.getTotalPreAuthAmount(), 6000);
-  });
-
-  test('should block duplicate size addition', () => {
-    const bag = new TryBagState();
-    bag.addItem(dummyProduct, { id: 'v-s', size: 'S', color: 'Camel' });
-
-    assert.throws(() => {
-      bag.addItem(dummyProduct, { id: 'v-s', size: 'S', color: 'Camel' });
-    }, /zaten deneme sepetinizde ekli/);
-  });
-
-  test('should enforce max 5 items in total bag', () => {
-    const bag = new TryBagState();
-    for (let i = 0; i < 5; i++) {
-      bag.addItem(
-        { id: `p-${i}`, title: `Item ${i}`, price: 100, images: [''], maxTryQtyPerItem: 3 },
-        { id: `v-${i}`, size: 'M', color: 'Black' }
-      );
-    }
-    assert.strictEqual(bag.getItems().length, 5);
-
-    assert.throws(() => {
-      bag.addItem(
-        { id: 'p-extra', title: 'Extra', price: 100, images: [''], maxTryQtyPerItem: 3 },
-        { id: 'v-extra', size: 'L', color: 'Black' }
-      );
-    }, /En fazla 5 adet/);
-  });
-
-  test('should calculate live settlement when customer keeps 1 item and returns 1 item', () => {
-    const bag = new TryBagState();
-    bag.addItem(dummyProduct, { id: 'v-s', size: 'S', color: 'Camel' });
-    bag.addItem(dummyProduct, { id: 'v-m', size: 'M', color: 'Camel' });
-
-    const session = bag.startDoorstepSession({ name: 'Ali', phone: '0555' });
-    bag.markDoorstepArrived();
-
-    const items = session.items;
-    bag.setItemDecision(items[0].id, 'RETURNED');
-    bag.setItemDecision(items[1].id, 'KEPT');
-
-    const live = bag.calculateLiveSettlement();
-    assert.strictEqual(live.toChargeAmount, 3000);
-    assert.strictEqual(live.toRefundAmount, 3000);
-    assert.strictEqual(live.allDecided, true);
-
-    const completed = bag.completeSession();
-    assert.strictEqual(completed.status, 'COMPLETED');
-    assert.strictEqual(completed.settlement.toChargeAmount, 3000);
-    assert.strictEqual(completed.settlement.feeWaived, true);
-    assert.strictEqual(completed.settlement.feeCharged, 0);
-    assert.strictEqual(bag.getItems().length, 0); // Bag cleared
-  });
-
-  test('should charge fitting fee when customer returns all items at doorstep', () => {
-    const bag = new TryBagState();
-    bag.addItem(dummyProduct, { id: 'v-s', size: 'S', color: 'Camel' });
-
-    const session = bag.startDoorstepSession({ name: 'Zeynep', phone: '0533' }, null, { fittingFeeIfAllReturned: 149 });
-    bag.markDoorstepArrived();
-
-    bag.setItemDecision(session.items[0].id, 'RETURNED');
-    const live = bag.calculateLiveSettlement();
-
-    assert.strictEqual(live.toChargeAmount, 149);
-    assert.strictEqual(live.toRefundAmount, 3000 - 149);
-    assert.strictEqual(live.feeWaived, false);
-    assert.strictEqual(live.feeCharged, 149);
-
-    const completed = bag.completeSession();
-    assert.strictEqual(completed.settlement.toChargeAmount, 149);
-  });
-
-  test('should configure VIP Express tier with express fee and 30-min window', () => {
-    const bag = new TryBagState();
-    bag.addItem(dummyProduct, { id: 'v-s', size: 'S', color: 'Camel' });
-
-    const session = bag.startDoorstepSession(
-      { name: 'VIP Customer', phone: '0532' },
-      null,
-      { tier: 'VIP_EXPRESS', expressFee: 99 }
-    );
-
-    assert.strictEqual(session.tier, 'VIP_EXPRESS');
-    assert.strictEqual(session.preAuthAmount, 3000 + 99);
-    assert.strictEqual(session.fittingTimeRemainingSeconds, 30 * 60);
-  });
+test('the bag holds the price of every size', () => {
+  assert.equal(filled('S', 'M').hold(), 6000);
+  assert.equal(filled('S', 'M').hold(true), 6000 + RULES.expressFee);
 });
 
+test('the same size, a fourth size and a sixth piece are refused', () => {
+  const bag = filled('S', 'M', 'L');
+  assert.throws(() => bag.addItem(coat, 'M'), /errorTwice/);
+  assert.throws(() => bag.addItem(coat, 'XL'), /errorProductFull/);
+  bag.addItem({ id: 'boot', price: 100, limit: 2 }, '40');
+  bag.addItem({ id: 'boot', price: 100, limit: 2 }, '41');
+  assert.throws(() => bag.addItem({ id: 'dress', price: 100, limit: 2 }, '38'), /errorBagFull/);
+  for (const key of ['errorTwice', 'errorProductFull', 'errorBagFull']) assert.ok(TEXTS.tr[key]);
+});
+
+test('a removed size leaves room again', () => {
+  const bag = filled('S', 'M', 'L');
+  bag.removeItem('coat-S');
+  bag.addItem(coat, 'XL');
+  assert.deepEqual(bag.items.map((item) => item.size), ['M', 'L', 'XL']);
+});
+
+test('one piece stays, the other is released and waiting costs nothing', () => {
+  const bag = filled('S', 'M');
+  bag.startSession();
+  bag.arrive();
+  bag.decide('coat-S', 'RETURNED');
+  assert.equal(bag.settle().pending, 1);
+  assert.throws(() => bag.finish(), /pending/);
+  bag.decide('coat-M', 'KEPT');
+  assert.deepEqual(bag.finish(), { hold: 6000, fee: 0, charge: 3000, release: 3000, pending: 0 });
+  assert.equal(bag.session.status, 'DONE');
+  assert.equal(bag.items.length, 0);
+});
+
+test('handing everything back costs the waiting fee, with express on top', () => {
+  const bag = filled('S');
+  bag.startSession({ express: true });
+  assert.equal(bag.session.secondsLeft, RULES.expressMinutes * 60);
+  bag.decide('coat-S', 'RETURNED');
+  const fee = RULES.waitingFee + RULES.expressFee;
+  assert.deepEqual(bag.settle(), { hold: 3099, fee, charge: fee, release: 3099 - fee, pending: 0 });
+});
+
+test('no more than the held amount is ever charged', () => {
+  const bag = new TryBagState();
+  bag.addItem({ id: 'sock', price: 50, limit: 1 }, '40');
+  bag.startSession();
+  bag.decide('sock-40', 'RETURNED');
+  assert.deepEqual(bag.settle(), { hold: 50, fee: RULES.waitingFee, charge: 50, release: 0, pending: 0 });
+});
+
+test('an empty bag calls no courier and a made up decision is refused', () => {
+  assert.throws(() => new TryBagState().startSession(), /bagEmpty/);
+  const bag = filled('S');
+  bag.startSession();
+  assert.throws(() => bag.decide('coat-S', 'LOST'));
+  assert.throws(() => bag.decide('coat-XL', 'KEPT'));
+});
+
+test('every sample product has a name and a size label in both languages', () => {
+  for (const { id, unit } of PRODUCTS) for (const texts of Object.values(TEXTS)) assert.ok(texts[id] && texts[unit], id);
+});

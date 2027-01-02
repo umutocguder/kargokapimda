@@ -1,8 +1,0 @@
-# Created by 11Hopem
-# Ignore non-web directories for Vercel deployment
-ios/
-backend/
-.build/
-DerivedData/
-node_modules/
-.git/

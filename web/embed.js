@@ -1,198 +1,105 @@
 /**
  * Created by 11Hopem
- * Copyright (c) 2026 11hopem. All rights reserved.
+ * Copyright (c) 2026 11Hopem. All rights reserved.
  * Licensed under 11Hopem Proprietary License.
+ *
+ * <eleven-doors name="Long wool coat" price="3450" sizes="S,M,L"></eleven-doors>
+ * Fires "11doors:sizes" with { id, name, price, sizes }. The shop answers with event.preventDefault().
  */
+(() => {
+  const TEXTS = {
+    tr: { open: 'Kapında dene', title: 'Hangi bedenleri deneyeceksin?', rule: 'En çok {max} beden seç. Kurye kapıda {minutes} dakika bekler, yalnız aldığını ödersin.', fee: 'Hiçbirini almazsan {fee} bekleme bedeli ödersin.', send: 'Seçimi gönder', close: 'Kapat', loose: 'Mağaza bu düğmeyi sepetine henüz bağlamadı. Seçimin gönderilmedi.' },
+    en: { open: 'Try at your door', title: 'Which sizes do you want to try?', rule: 'Pick up to {max} sizes. The courier waits {minutes} minutes at the door and you pay only for what you keep.', fee: 'If you keep nothing there is a waiting fee of {fee}.', send: 'Send my choice', close: 'Close', loose: 'The shop has not connected this button to its cart yet. Your choice was not sent.' }
+  };
+  const CSS = `
+    :host { display: inline-block; }
+    :host([hidden]) { display: none; }
+    * { box-sizing: border-box; font: inherit; color: inherit; }
+    button { min-height: 48px; padding: 9px 22px; border: 2px solid #2b2147; border-radius: 26px; background: #fff; color: #2b2147; font-weight: 600; line-height: 1.25; cursor: pointer; }
+    button:hover { background: #f1eff6; }
+    button:focus-visible { outline: 3px solid #6f6695; outline-offset: 3px; }
+    button[aria-pressed=true], .send { background: #2b2147; color: #fff; }
+    button[aria-pressed=true]:hover, .send:hover { background: #6f6695; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    dialog { width: min(100% - 32px, 460px); padding: 28px; border: 0; border-radius: 8px; background: #fff; color: #2b2147; line-height: 1.5; text-align: left; }
+    dialog::backdrop { background: rgb(18 11 38 / .78); }
+    h2 { margin: 0 0 6px; font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+    p { margin: 14px 0 0; }
+    .sizes, .end { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .sizes button { min-width: 56px; padding-inline: 14px; }
+    .loose { padding: 12px 14px; border-radius: 6px; background: #fbefd6; color: #5f3e00; }`;
 
-(function () {
-  'use strict';
-
-  if (window.KargoKapimdaWidget) {
-    return;
-  }
-
-  const DEFAULT_CONFIG = {
-    apiBaseUrl: window.location.origin || 'https://kargo.11hopem.com',
-    merchantId: 'mch_boutique_01',
-    themeColor: '#6e6393',
-    lang: 'tr'
+  const make = (tag, props = {}, ...children) => {
+    const element = Object.assign(document.createElement(tag), props);
+    element.append(...children);
+    return element;
   };
 
-  class KargoKapimdaWidget {
-    constructor(userConfig = {}) {
-      this.config = { ...DEFAULT_CONFIG, ...userConfig };
-      this.init();
+  customElements.define('eleven-doors', class extends HTMLElement {
+    static observedAttributes = ['name', 'price', 'sizes', 'max', 'minutes', 'min-price', 'fee', 'lang'];
+
+    connectedCallback() {
+      if (!this.shadowRoot) {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(CSS);
+        this.attachShadow({ mode: 'open' }).adoptedStyleSheets = [sheet];
+      }
+      this.render();
     }
 
-    init() {
-      this.injectStyles();
-      this.mountButtons();
+    attributeChangedCallback() {
+      if (this.shadowRoot) this.render();
     }
 
-    injectStyles() {
-      if (document.getElementById('kk-embed-styles')) return;
-      const style = document.createElement('style');
-      style.id = 'kk-embed-styles';
-      style.textContent = `
-        .kk-try-button {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          background: linear-gradient(135deg, #2b2245, #2b2245);
-          color: #ffffff;
-          font-family: system-ui, -apple-system, sans-serif;
-          font-size: 14px;
-          font-weight: 600;
-          padding: 12px 20px;
-          border-radius: 12px;
-          border: none;
-          cursor: pointer;
-          box-shadow: 0 4px 14px rgba(43, 34, 69, 0.35);
-          transition: all 0.2s ease;
-          margin-top: 8px;
-        }
-        .kk-try-button:hover {
-          background: linear-gradient(135deg, #2b2245, #2b2245);
-          transform: translateY(-1px);
-          box-shadow: 0 6px 20px rgba(43, 34, 69, 0.45);
-        }
-        .kk-modal-overlay {
-          position: fixed;
-          inset: 0;
-          background: rgba(43, 34, 69, 0.7);
-          backdrop-filter: blur(4px);
-          z-index: 999999;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 16px;
-        }
-        .kk-modal-card {
-          background: #ffffff;
-          border-radius: 20px;
-          max-width: 480px;
-          width: 100%;
-          padding: 24px;
-          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-          font-family: system-ui, -apple-system, sans-serif;
-          color: #2b2245;
-          position: relative;
-        }
-      `;
-      document.head.appendChild(style);
+    number(name, fallback) {
+      const value = Number(this.getAttribute(name));
+      return value > 0 ? value : fallback;
     }
 
-    mountButtons() {
-      const targets = document.querySelectorAll('[data-kargokapimda-widget], #kargo-kapimda-widget');
-      targets.forEach(target => {
-        if (target.dataset.kkMounted) return;
-        target.dataset.kkMounted = 'true';
+    render() {
+      const english = (this.lang || document.documentElement.lang).startsWith('en');
+      const text = TEXTS[english ? 'en' : 'tr'];
+      const money = (amount) => `${amount.toLocaleString(english ? 'en-GB' : 'tr-TR')} TL`;
+      const price = this.number('price', 0);
+      const max = this.number('max', 3);
+      const fee = this.number('fee', 0);
+      const name = this.getAttribute('name') ?? '';
+      const sizes = (this.getAttribute('sizes') ?? '').split(',').map((size) => size.trim()).filter(Boolean);
+      const chosen = new Set();
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'kk-try-button';
-        btn.innerHTML = `<span>⚡</span> ${this.config.lang === 'en' ? 'Try 2-3 Sizes at Door' : 'Kapında 2-3 Beden Dene'}`;
-        btn.addEventListener('click', () => {
-          this.openModal({
-            productId: target.dataset.productId || 'prod-001',
-            title: target.dataset.productTitle || 'Premium Ürün',
-            price: Number(target.dataset.productPrice || 2500),
-            sizes: (target.dataset.sizes || 'S,M,L,XL').split(',')
-          });
+      const send = make('button', { type: 'button', className: 'send', textContent: text.send, disabled: true });
+      const loose = make('p', { className: 'loose', textContent: text.loose, hidden: true });
+      loose.setAttribute('role', 'status');
+      const buttons = sizes.map((size) => {
+        const button = make('button', { type: 'button', textContent: size, ariaPressed: 'false' });
+        button.addEventListener('click', () => {
+          if (!chosen.delete(size)) chosen.add(size);
+          button.ariaPressed = String(chosen.has(size));
+          for (const other of buttons) other.disabled = chosen.size >= max && !chosen.has(other.textContent);
+          send.disabled = !chosen.size;
+          loose.hidden = true;
         });
-        target.appendChild(btn);
+        return button;
       });
+      const close = make('button', { type: 'button', textContent: text.close });
+      const dialog = make('dialog', { ariaLabel: text.title },
+        make('h2', { textContent: text.title }), `${name}${price ? `, ${money(price)}` : ''}`,
+        make('div', { className: 'sizes' }, ...buttons),
+        make('p', { textContent: text.rule.replace('{max}', max).replace('{minutes}', this.number('minutes', 15)) }),
+        ...(fee ? [make('p', { textContent: text.fee.replace('{fee}', money(fee)) })] : []),
+        loose, make('div', { className: 'end' }, send, close));
+      const open = make('button', { type: 'button', textContent: text.open });
+
+      open.addEventListener('click', () => dialog.showModal());
+      close.addEventListener('click', () => dialog.close());
+      send.addEventListener('click', () => {
+        const detail = { id: this.id || null, name, price, sizes: sizes.filter((size) => chosen.has(size)) };
+        const taken = !this.dispatchEvent(new CustomEvent('11doors:sizes', { bubbles: true, cancelable: true, detail }));
+        if (taken) dialog.close(); else loose.hidden = false;
+      });
+
+      this.hidden = !sizes.length || price < this.number('min-price', 0);
+      this.shadowRoot.replaceChildren(open, dialog);
     }
-
-    openModal(product) {
-      const overlay = document.createElement('div');
-      overlay.className = 'kk-modal-overlay';
-      overlay.id = 'kk-active-modal';
-
-      const isEn = this.config.lang === 'en';
-      overlay.innerHTML = `
-        <div class="kk-modal-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-size:20px;">⚡</span>
-              <h3 style="margin:0; font-size:18px; font-weight:700;">${isEn ? 'Try at Doorstep' : 'Kapında Prova'}</h3>
-            </div>
-            <button id="kk-close-btn" style="background:none; border:none; font-size:20px; cursor:pointer; color:#756b99;">✕</button>
-          </div>
-          <p style="font-size:13px; color:#564c78; margin-bottom:16px;">
-            ${isEn
-              ? 'Select 2 or 3 sizes. Courier brings all of them to your door and waits 15 minutes while you try in front of your mirror!'
-              : '2 veya 3 beden seçin. Kurye hepsini kapınıza getirir, aynanızda denerken 15 dakika bekler; sadece uyanı alırsınız!'}
-          </p>
-          <div style="background:#faf9fc; padding:12px; border-radius:12px; margin-bottom:16px;">
-            <div style="font-weight:600; font-size:14px;">${product.title}</div>
-            <div style="color:#2b2245; font-weight:700; font-size:15px; margin-top:4px;">₺${product.price.toLocaleString('tr-TR')}</div>
-          </div>
-          <div style="margin-bottom:16px;">
-            <label style="display:block; font-size:12px; font-weight:600; color:#423961; margin-bottom:6px;">
-              ${isEn ? 'Select Sizes to Try (Max 3):' : 'Denecek Bedenleri Seçin (En fazla 3):'}
-            </label>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="kk-size-options">
-              ${product.sizes.map(s => `
-                <label style="display:inline-flex; align-items:center; gap:6px; background:#f5f4f9; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600;">
-                  <input type="checkbox" name="kk-size" value="${s.trim()}"> ${s.trim()}
-                </label>
-              `).join('')}
-            </div>
-          </div>
-          <div style="background:#f5f4fa; border-left:4px solid #2b2245; padding:10px 12px; border-radius:6px; font-size:12px; color:#2b2245; margin-bottom:18px;">
-            ${isEn 
-              ? '🛡️ Fitting Fee Protection: Fitting is 100% FREE if you purchase at least 1 item.' 
-              : '🛡️ Güvence Kalkanı: En az 1 parça satın alırsanız kapıda prova 0 TL (ÜCRETSİZ) dir.'}
-          </div>
-          <button id="kk-submit-btn" class="kk-try-button" style="width:100%; margin-top:0;">
-            ${isEn ? 'Proceed to Doorstep Dispatch' : 'Kapıda Dene Siparişini Tamamla'}
-          </button>
-        </div>
-      `;
-
-      document.body.appendChild(overlay);
-
-      overlay.querySelector('#kk-close-btn').addEventListener('click', () => {
-        overlay.remove();
-      });
-
-      overlay.querySelector('#kk-submit-btn').addEventListener('click', () => {
-        const checked = Array.from(overlay.querySelectorAll('input[name="kk-size"]:checked')).map(el => el.value);
-        if (checked.length === 0) {
-          alert(isEn ? 'Please select at least 1 size to try.' : 'Lütfen denemek için en az 1 beden seçin.');
-          return;
-        }
-        overlay.innerHTML = `
-          <div class="kk-modal-card" style="text-align:center; padding:32px 24px;">
-            <div style="font-size:48px; margin-bottom:12px;">🎉</div>
-            <h3 style="font-size:20px; font-weight:700; margin-bottom:8px;">${isEn ? 'Courier Dispatched!' : 'Kuryeniz Yola Çıktı!'}</h3>
-            <p style="font-size:14px; color:#564c78; margin-bottom:20px;">
-              ${isEn 
-                ? `Sizes (${checked.join(', ')}) are on the way to your door with live tracking.` 
-                : `Seçtiğiniz bedenler (${checked.join(', ')}) kurye ile kapınıza yönlendirildi.`}
-            </p>
-            <button id="kk-done-btn" class="kk-try-button" style="width:100%;">
-              ${isEn ? 'Done' : 'Harika, Anladım'}
-            </button>
-          </div>
-        `;
-        overlay.querySelector('#kk-done-btn').addEventListener('click', () => overlay.remove());
-      });
-    }
-  }
-
-  // Auto-init on script load
-  const currentScript = document.currentScript;
-  const scriptMerchantId = currentScript ? currentScript.getAttribute('data-merchant-id') : null;
-  const scriptLang = currentScript ? currentScript.getAttribute('data-lang') : 'tr';
-
-  window.KargoKapimdaWidget = KargoKapimdaWidget;
-  window.addEventListener('DOMContentLoaded', () => {
-    new KargoKapimdaWidget({
-      merchantId: scriptMerchantId || 'mch_boutique_01',
-      lang: scriptLang || 'tr'
-    });
   });
 })();

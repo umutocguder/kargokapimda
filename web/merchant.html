@@ -1,418 +1,103 @@
 <!DOCTYPE html>
-<!--
-  Created by 11Hopem
-  Copyright (c) 2026 11hopem. All rights reserved.
-  Licensed under 11Hopem Proprietary License.
--->
+<!-- Created by 11Hopem -->
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>11Doors — B2B Mağaza & Ortaklık Portalı (Merchant Dashboard)</title>
-  <meta name="description" content="E-ticaret markaları ve butikler için kapıda prova, iade önleme analitiği ve tek satırlık Shopify/İkas entegrasyonu.">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    // 11Hopem palette: night purple and silver.
-    const neutral = { 50: '#f6f5fa', 100: '#eceaf3', 200: '#dcd8e8', 300: '#c9c4db', 400: '#756c99', 500: '#6f6695', 600: '#5a5180', 700: '#453c69', 800: '#372d57', 900: '#2b2147', 950: '#1f1735' };
-    const accent = { 50: '#f6f5fa', 100: '#eceaf3', 200: '#dcd8e8', 300: '#c9c4db', 400: '#756c99', 500: '#6f6695', 600: '#2b2147', 700: '#1f1735', 800: '#1f1735', 900: '#2b2147', 950: '#1f1735' };
-    tailwind.config = { ...tailwind.config, theme: { ...tailwind.config?.theme, extend: { ...tailwind.config?.theme?.extend, fontFamily: { sans: ['Archivo', 'system-ui', 'sans-serif'] }, colors: { ...tailwind.config?.theme?.extend?.colors, slate: neutral, gray: neutral, orange: accent, amber: accent, yellow: accent, sky: accent, cyan: accent, indigo: accent, violet: accent, purple: accent, blue: accent } } } };
-  </script>
-  <style>
-    @font-face { font-family: Archivo; font-weight: 400 800; font-display: swap; src: url(/fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-    @font-face { font-family: Archivo; font-weight: 400 800; font-display: swap; src: url(/fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-    body { font-family: Archivo, system-ui, sans-serif; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mağazalar için kapıda deneme | 11Doors</title>
+<meta name="description" content="Müşterin arada kaldığı bedenleri birlikte istesin, kapıda denesin, uymayanı kuryeye versin. Ne kazandıracağını hesapla, kurallarını koy, kodunu kopyala.">
+<meta name="google-site-verification" content="gDRdDHSSNPNIurjTAFlvg4R4-66AzqbBPH0dDWSJ5xc">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="11Hopem">
+<meta name="theme-color" content="#120b26">
+<link rel="canonical" href="https://11doors.11hopem.com/merchant">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="11Doors">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Mağazalar için kapıda deneme | 11Doors">
+<meta property="og:description" content="İade kargoya binmeden kapıda bitsin. Hesabını yap, kurallarını koy, kodunu kopyala.">
+<meta property="og:url" content="https://11doors.11hopem.com/merchant">
+<meta property="og:image" content="https://11doors.11hopem.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/style.css">
+
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen">
-  <!-- Top Navigation -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-sky-500/20">
-          ⚡
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-lg tracking-tight text-slate-900">11Doors</span>
-            <span class="bg-sky-100 text-sky-800 text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">B2B Portal</span>
-          </div>
-          <p class="text-[11px] text-slate-500 hidden sm:block">Try Before You Buy • Mağaza & İade Tasarrufu Paneli</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-3 sm:gap-4">
-        <a href="/" class="text-xs font-semibold text-slate-600 hover:text-sky-600 flex items-center gap-1 transition-colors">
-          <span>←</span> <span id="txt-back-store">Müşteri Vitrini</span>
-        </a>
-        <div class="h-4 w-px bg-slate-200"></div>
-        <button id="b2b-lang-toggle" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 hover:border-slate-300 bg-slate-100 transition">
-          TR | EN
-        </button>
-        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs px-3 py-1.5 rounded-full font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="txt-merchant-status">Nişantaşı Butik (Aktif)</span>
-        </div>
-      </div>
+<body data-title="shopPageTitle">
+<a class="skip" href="#main" data-t="skip">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 48 120 160" width="20" height="26" aria-hidden="true"><path d="M0 48h38v160H0Z" fill="#fff"/><g transform="translate(54 0)"><g class="shape"><path d="M0 48L66 74V182L0 208Z" fill="#b9b3d0"/><circle cx="48" cy="128" r="8" fill="#120b26"/></g></g></svg><span>11Doors</span></a>
+  <nav class="links" id="links" popover data-t-label="sections" aria-label="Bölümler"><a href="#costs" data-t="navCost">Hesap</a><a href="#setup" data-t="navSetup">Kurulum</a><a href="#connect" data-t="navLinks">Nasıl bağlanır?</a><a href="/#try" data-t="navHome">Örnek deneme</a></nav>
+  <div class="lang" role="group" data-t-label="language" aria-label="Dil"><button type="button" data-lang="tr" aria-pressed="true">TR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <button class="menu" type="button" popovertarget="links" data-t-label="menu" aria-label="Menü"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+</div></header>
+<main id="main">
+  <section class="hero" id="costs"><div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1 data-t="shopTitle">İade kargoya binmeden kapıda bitsin</h1>
+      <p data-t="shopText">Müşterin arada kaldığı bedenleri birlikte ister, kapıda dener, uymayanı kuryeye geri verir. Sana ne kazandıracağını kendi sayılarınla hesapla.</p>
+      <div class="actions"><a class="btn light" href="#setup" data-t="shopGo">Düğmeni hazırla</a><a class="btn quiet" href="https://wa.me/905074902605" rel="noopener" data-t="shopWrite">WhatsApp'tan yaz</a></div>
     </div>
-  </header>
-
-  <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-    <!-- Hero Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-slate-900/10">
-      <div>
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-semibold mb-3 backdrop-blur-md">
-          <span>🚀</span> <span id="txt-hero-pill">SaaS & B2B Entegrasyon Altyapısı</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-black tracking-tight" id="txt-hero-title">
-          Kapıda Deneme ile İadeleri Önleyin, Satışı Katlayın
-        </h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mt-2 leading-relaxed" id="txt-hero-desc">
-          Müşterileriniz 2-3 bedeni evlerinde dener, sadece uyanı satın alır. Çift yönlü kargo maliyetinden kurtulun, sepet dönüşümünüzü %78'in üzerine çıkarın.
-        </p>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a href="#integration-section" class="px-5 py-2.5 bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm rounded-xl transition shadow-lg shadow-sky-500/30 text-center">
-          ⚡ Entegrasyon Kodu Al
-        </a>
-      </div>
-    </div>
-
-    <!-- Key Metrics Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- Metric 1 -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-        <div class="flex items-center justify-between text-slate-500 mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400" id="m1-title">Kapıda Satış Dönüşümü</span>
-          <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600 text-lg">🎯</span>
-        </div>
-        <div class="text-3xl font-black text-slate-900" id="m1-val">%78.4</div>
-        <div class="text-xs font-medium text-emerald-600 mt-2 flex items-center gap-1">
-          <span>▲</span> <span id="m1-sub">Standart e-ticarete göre +%56 daha yüksek</span>
-        </div>
-      </div>
-
-      <!-- Metric 2 -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-        <div class="flex items-center justify-between text-slate-500 mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400" id="m2-title">Önlenen İade Maliyeti</span>
-          <span class="p-2 rounded-xl bg-sky-50 text-sky-600 text-lg">🛡️</span>
-        </div>
-        <div class="text-3xl font-black text-slate-900" id="m2-val">₺38,400</div>
-        <div class="text-xs font-medium text-sky-600 mt-2 flex items-center gap-1">
-          <span>✓</span> <span id="m2-sub">274 adet gereksiz kargo iadesi önlendi</span>
-        </div>
-      </div>
-
-      <!-- Metric 3 -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-        <div class="flex items-center justify-between text-slate-500 mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400" id="m3-title">Toplam Kapıda Prova</span>
-          <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600 text-lg">📦</span>
-        </div>
-        <div class="text-3xl font-black text-slate-900" id="m3-val">142 Seans</div>
-        <div class="text-xs font-medium text-indigo-600 mt-2 flex items-center gap-1">
-          <span>⏳</span> <span id="m3-sub">Ortalama prova süresi: 11.4 dk</span>
-        </div>
-      </div>
-
-      <!-- Metric 4 -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
-        <div class="flex items-center justify-between text-slate-500 mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400" id="m4-title">Net Satış Cirosu</span>
-          <span class="p-2 rounded-xl bg-amber-50 text-amber-600 text-lg">💰</span>
-        </div>
-        <div class="text-3xl font-black text-slate-900" id="m4-val">₺489,650</div>
-        <div class="text-xs font-medium text-amber-700 mt-2 flex items-center gap-1">
-          <span>★</span> <span id="m4-sub">Sadece kapıda deneme oturumlarından</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section: 1-Line Embed & API Keys -->
-    <section id="integration-section" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <span>🔌</span> <span id="txt-integ-title">1 Dakikada Sitenize Ekleyin (Shopify / İkas / Ticimax)</span>
-          </h2>
-          <p class="text-slate-500 text-sm mt-1" id="txt-integ-desc">
-            Sitenizdeki ürün detay sayfalarına tek bir satır JavaScript kodu ekleyerek "Kapında 2-3 Beden Dene" butonunu aktif edin.
-          </p>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-bold text-slate-400">Canlı API Anahtarı:</span>
-          <code id="api-key-display" class="bg-slate-100 text-slate-800 text-xs font-mono px-3 py-1.5 rounded-lg border border-slate-200">kk_live_test_7f9b8c2d1e</code>
-          <button id="btn-copy-key" class="text-xs bg-slate-900 hover:bg-slate-800 text-white font-semibold px-3 py-1.5 rounded-lg transition">Kopyala</button>
-        </div>
-      </div>
-
-      <!-- Code Block -->
-      <div class="relative bg-slate-950 text-slate-100 rounded-2xl p-5 font-mono text-xs overflow-x-auto shadow-inner">
-        <button id="btn-copy-embed" class="absolute top-4 right-4 bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-sans font-bold px-3 py-1 rounded-md transition shadow">
-          Kodu Kopyala
-        </button>
-        <pre><code class="text-sky-300">&lt;!-- 1. 11Doors SDK Script (head veya body sonuna ekleyin) --&gt;</code>
-&lt;script src="https://kargo.11hopem.com/embed.js" data-merchant-id="mch_boutique_01" async&gt;&lt;/script&gt;
-
-<code class="text-sky-300">&lt;!-- 2. Ürün Detay Sayfasındaki Satın Al Butonunun Altına Ekleyin --&gt;</code>
-&lt;div id="kargo-kapimda-widget"
-     data-product-id="{{ product.id }}"
-     data-product-title="{{ product.title }}"
-     data-product-price="{{ product.price }}"
-     data-sizes="S,M,L,XL"&gt;
-&lt;/div&gt;</pre>
-      </div>
-
-      <!-- Live Preview Pill -->
-      <div class="mt-4 p-4 rounded-xl bg-sky-50/70 border border-sky-100 flex items-center justify-between flex-wrap gap-3">
-        <div class="flex items-center gap-3">
-          <span class="text-xl">✨</span>
-          <span class="text-xs text-sky-950 font-medium" id="txt-preview-hint">
-            <strong>Canlı Önizleme:</strong> Ziyaretçileriniz sitenizde bu butona tıkladığında 2-3 beden seçebilecekleri prova modalı açılır.
-          </span>
-        </div>
-        <div id="kargo-kapimda-widget" data-product-id="prod-001" data-product-title="Örnek Kaşmir Kaban" data-product-price="3450" data-sizes="S,M,L"></div>
-      </div>
-    </section>
-
-    <!-- Section: Live Sessions & Settlements Table -->
-    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <span>📋</span> <span id="txt-table-title">Canlı Prova & Seans Akışı</span>
-          </h2>
-          <p class="text-slate-500 text-sm mt-1" id="txt-table-desc">
-            Mağazanız adına kapıda gerçekleşen anlık prova oturumları ve karar sonuçları.
-          </p>
-        </div>
-        <span class="text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1 rounded-full">Son 5 İşlem</span>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-slate-200 text-slate-400 text-xs font-bold uppercase tracking-wider">
-              <th class="py-3 px-4">Seans / Müşteri</th>
-              <th class="py-3 px-4">Denenen Bedenler</th>
-              <th class="py-3 px-4">Kapı Kararı</th>
-              <th class="py-3 px-4">Net Tahsilat</th>
-              <th class="py-3 px-4">Kargo Tasarrufu</th>
-              <th class="py-3 px-4 text-right">Durum</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
-            <tr>
-              <td class="py-3 px-4">
-                <div class="font-bold text-slate-900">Ayşe K. (Nişantaşı)</div>
-                <div class="text-xs text-slate-400 font-mono">KP-84910245</div>
-              </td>
-              <td class="py-3 px-4">Kaşmir Kaban (S, M)</td>
-              <td class="py-3 px-4 text-emerald-700 font-semibold">✓ M Beden Alındı (S İade)</td>
-              <td class="py-3 px-4 font-bold text-slate-900">₺3,450</td>
-              <td class="py-3 px-4 text-sky-700 font-bold">🛡️ +₺140 Tasarruf</td>
-              <td class="py-3 px-4 text-right">
-                <span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-bold">Tamamlandı</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4">
-                <div class="font-bold text-slate-900">Banu Ö. (Etiler)</div>
-                <div class="text-xs text-slate-400 font-mono">KP-84910246</div>
-              </td>
-              <td class="py-3 px-4">Süet Chelsea Bot (41, 42)</td>
-              <td class="py-3 px-4 text-emerald-700 font-semibold">✓ 42 Numara Alındı</td>
-              <td class="py-3 px-4 font-bold text-slate-900">₺2,490</td>
-              <td class="py-3 px-4 text-sky-700 font-bold">🛡️ +₺140 Tasarruf</td>
-              <td class="py-3 px-4 text-right">
-                <span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-bold">Tamamlandı</span>
-              </td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4">
-                <div class="font-bold text-slate-900">Caner T. (Bebek)</div>
-                <div class="text-xs text-slate-400 font-mono">KP-84910247</div>
-              </td>
-              <td class="py-3 px-4">İtalyan Takım Ceket (48, 50)</td>
-              <td class="py-3 px-4 text-amber-700 font-semibold">Tümü İade Edildi</td>
-              <td class="py-3 px-4 font-bold text-slate-900">₺149 <span class="text-xs font-normal text-slate-500">(Kurye Bedeli)</span></td>
-              <td class="py-3 px-4 text-slate-400">₺0</td>
-              <td class="py-3 px-4 text-right">
-                <span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-bold">Hizmet Bedeli Alındı</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Section: Rules & Unit Economics Settings -->
-    <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-      <div class="mb-6">
-        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <span>⚙️</span> <span id="txt-rules-title">Birim İktisat & Mağaza Kuralları</span>
-        </h2>
-        <p class="text-slate-500 text-sm mt-1" id="txt-rules-desc">
-          Kapıda deneme maliyetlerini kontrol altında tutmak için sepet alt limiti ve hizmet bedeli koruması.
-        </p>
-      </div>
-
-      <form id="settings-form" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" id="lbl-min-basket">
-            Minimum Sepet Tutarı (TL)
-          </label>
-          <div class="relative">
-            <span class="absolute left-3 top-2.5 text-slate-400 font-bold">₺</span>
-            <input type="number" id="inp-min-basket" value="1500" min="500" step="100"
-                   class="w-full pl-8 pr-4 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:outline-none font-bold text-slate-900">
-          </div>
-          <p class="text-[11px] text-slate-400 mt-1">Bu tutarın altındaki ürünlerde kapıda prova butonu gizlenir.</p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" id="lbl-fitting-fee">
-            Alım Yapılmazsa Kurye Bekleme Bedeli
-          </label>
-          <div class="relative">
-            <span class="absolute left-3 top-2.5 text-slate-400 font-bold">₺</span>
-            <input type="number" id="inp-fitting-fee" value="149" min="0" step="10"
-                   class="w-full pl-8 pr-4 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:outline-none font-bold text-slate-900">
-          </div>
-          <p class="text-[11px] text-slate-400 mt-1">Müşteri 1 parça bile alırsa bu bedel 0 TL olur.</p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" id="lbl-express-fee">
-            VIP 60 Dk Express Kurye Desteği
-          </label>
-          <select id="sel-express-enabled" class="w-full px-4 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 focus:outline-none font-bold text-slate-900 bg-white">
-            <option value="true">Aktif (+₺99 Kurye Ek Bedeli)</option>
-            <option value="false">Devre Dışı (Yalnızca Standart)</option>
-          </select>
-          <p class="text-[11px] text-slate-400 mt-1">Acil özel davet prova talepleri için ekspres filo.</p>
-        </div>
-
-        <div class="md:col-span-3 flex justify-end">
-          <button type="submit" id="btn-save-settings" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition shadow">
-            Ayarları Kaydet
-          </button>
-        </div>
+    <div class="demo">
+      <h2 data-t="costTitle">İade sana ayda kaça mal oluyor?</h2>
+      <p class="hint" data-t="costHint">Örnek sayılar duruyor, kendininkileri yaz.</p>
+      <form id="cost">
+        <label class="field"><span data-t="orders">Aylık sipariş</span><input name="orders" type="number" inputmode="numeric" min="0" value="500"></label>
+        <label class="field"><span data-t="returnRate">İade oranı (%)</span><input name="returnRate" type="number" inputmode="decimal" min="0" max="100" value="30"></label>
+        <label class="field"><span data-t="returnCost">Bir iadenin kargosu (TL)</span><input name="returnCost" type="number" inputmode="decimal" min="0" value="120"></label>
+        <label class="field"><span data-t="trialShare">Kapıda deneyen (%)</span><input name="trialShare" type="number" inputmode="decimal" min="0" max="100" value="40"></label>
+        <label class="field"><span data-t="waitCost">Kuryenin bekleme bedeli (TL)</span><input name="waitCost" type="number" inputmode="decimal" min="0" value="25"></label>
       </form>
-    </section>
-  </main>
+      <dl class="figures pair"><div><dt data-t="costToday">Bugün</dt><dd id="today"></dd></div><div><dt data-t="costTrial">Kapıda deneme ile</dt><dd id="withTrial"></dd></div></dl>
+      <p class="verdict" id="verdict" role="status"></p>
+      <p class="hint" data-t="costRule">Hesap yalnız yazdığın sayıları kullanır. Kapıda geri verilen parça ayrıca kargoya binmez; karşılığında kurye bekler.</p>
+    </div>
+  </div></section>
+  <section class="section wrap" id="setup">
+    <h2 data-t="setupTitle">Kurallarını koy, kodunu kopyala</h2>
+    <p class="lead" data-t="setupLead">Örnek kabanın altındaki düğme gerçek: kuralları değiştirdikçe o da değişir, kod da.</p>
+    <div class="work after">
+      <form class="stack" id="rules">
+        <div class="grid">
+          <label class="field"><span data-t="ruleMax">En çok kaç beden?</span><select name="max"><option>2</option><option selected>3</option><option>4</option></select></label>
+          <label class="field"><span data-t="ruleMinutes">Kurye kaç dakika beklesin?</span><select name="minutes"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label>
+        </div>
+        <label class="field"><span data-t="ruleMin">Ürün alt sınırı (TL)</span><input name="minPrice" type="number" inputmode="numeric" min="0" value="1500"><small data-t="ruleMinHint">Daha ucuz üründe düğme görünmez.</small></label>
+        <label class="field"><span data-t="ruleFee">Hiçbiri alınmazsa bedel (TL)</span><input name="fee" type="number" inputmode="numeric" min="0" value="149"><small data-t="ruleFeeHint">Boş bırakırsan müşteriden bedel istenmez.</small></label>
+      </form>
+      <div class="box">
+        <h3 data-t="previewTitle">Ürün sayfanda böyle durur</h3>
+        <div class="product"><div id="samplePicture"></div><div><h4 id="sampleName"></h4><p id="samplePrice"></p><eleven-doors id="wool-coat"></eleven-doors><p class="hint" id="hiddenNote" data-t="previewHidden" hidden>Ürün alt sınırın altında kaldı, düğme gizlendi.</p><p class="hint" id="got" role="status"></p></div></div>
+      </div>
+    </div>
+    <div class="code-block after"><div class="code-head"><h3 data-t="codeTitle">Ürün sayfana ekleyeceğin kod</h3><button class="btn second small" id="copy" type="button" data-t="copy">Kodu kopyala</button></div><pre id="code" tabindex="0"></pre></div>
+  </section>
+  <section class="tint" id="connect"><div class="wrap rows">
+    <h2 data-t="linksTitle">Mağazana nasıl bağlanır?</h2>
+    <dl>
+      <div><dt data-t="link1">Seçim sayfana gelir</dt><dd data-t="link1Text">Müşteri bedenleri seçince sayfan bir olay alır. Koddaki addToCart yerine mağazanın kendi sepet işlevini yaz.</dd></div>
+      <div><dt data-t="link2">Ödeme sende kalır</dt><dd data-t="link2Text">Tutarı ayırma ve çekme senin ödeme kuruluşunun işidir. 11Doors para almaz.</dd></div>
+      <div><dt data-t="link3">Kuryeyi sen seçersin</dt><dd data-t="link3Text">Kendi kuryen ya da anlaştığın firma. Kapıda bekleme süresini onunla konuşman gerekir.</dd></div>
+      <div><dt data-t="link4">Bugün hazır olan</dt><dd data-t="link4Text">Düğme, beden seçimi ve kurallar çalışıyor. Sepete, ödemeye ve kuryeye bağlama her mağazada ayrı kurulur; bunun için bize yaz.</dd></div>
+    </dl>
+  </div></section>
+</main>
+<section class="closing"><div class="wrap"><h2 data-t="shopClosing">Mağazanı anlat, birlikte kuralım</h2><a class="btn light" href="https://wa.me/905074902605" rel="noopener" data-t="shopWrite">WhatsApp'tan yaz</a></div></section>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="/"><svg class="mark" viewBox="0 48 120 160" width="20" height="26" aria-hidden="true"><path d="M0 48h38v160H0Z" fill="#fff"/><g transform="translate(54 0)"><g class="shape"><path d="M0 48L66 74V182L0 208Z" fill="#b9b3d0"/><circle cx="48" cy="128" r="8" fill="#120b26"/></g></g></svg><span>11Doors</span></a><p data-t="footText">Kıyafeti kapıda deneyip yalnız beğendiğini alma.</p></div>
+    <nav data-t-label="otherProducts" aria-label="Diğer ürünler"><h2 data-t="family">Aynı aileden</h2><ul class="two"><li><a href="https://11takes.11hopem.com">11Takes</a></li><li><a href="https://11vows.11hopem.com">11Vows</a></li><li><a href="https://11posts.11hopem.com">11Posts</a></li><li><a href="https://11payoffs.11hopem.com">11Payoffs</a></li><li><a href="https://11prompts.11hopem.com">11Prompts</a></li><li><a href="https://11users.11hopem.com">11Users</a></li><li><a href="https://11replies.11hopem.com">11Replies</a></li></ul></nav>
+    <nav data-t-label="legal" aria-label="Yasal"><h2 data-t="legal">Yasal</h2><ul><li><a href="/legal/data-protection" data-t="legalData">Kişisel veriler</a></li><li><a href="/legal/privacy-policy" data-t="legalPrivacy">Gizlilik ve çerezler</a></li><li><a href="/legal/terms-of-service" data-t="legalTerms">Kullanım koşulları</a></li><li><a href="https://wa.me/905074902605" rel="noopener" data-t="contact">İletişim (WhatsApp)</a></li></ul></nav>
+  </div>
+  <div class="wrap foot-end"><a class="signature" href="https://11hopem.com" rel="noopener">Created by <img data-signature src="/assets/11hopem-on-dark.svg" alt="11Hopem" width="116" height="24"></a><span>© 2026–2027 11Hopem</span></div>
+</footer>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
-    <p>Created by 11hopem (11 Hopem Software Ltd. Şti.) • 11Doors B2B Ecosystem</p>
-  </footer>
-
-  <!-- Include Embed SDK for live preview -->
-  <script src="/embed.js" data-merchant-id="mch_boutique_01"></script>
-
-  <script>
-    // Copy Embed script helper
-    document.getElementById('btn-copy-embed').addEventListener('click', () => {
-      const code = `<script src="https://kargo.11hopem.com/embed.js" data-merchant-id="mch_boutique_01" async><\/script>\n<div id="kargo-kapimda-widget" data-product-id="{{ product.id }}" data-product-title="{{ product.title }}" data-product-price="{{ product.price }}" data-sizes="S,M,L,XL"></div>`;
-      navigator.clipboard.writeText(code);
-      const btn = document.getElementById('btn-copy-embed');
-      btn.textContent = 'Kopyalandı! ✓';
-      setTimeout(() => btn.textContent = 'Kodu Kopyala', 2000);
-    });
-
-    document.getElementById('btn-copy-key').addEventListener('click', () => {
-      const key = document.getElementById('api-key-display').textContent;
-      navigator.clipboard.writeText(key);
-      const btn = document.getElementById('btn-copy-key');
-      btn.textContent = 'Kopyalandı! ✓';
-      setTimeout(() => btn.textContent = 'Kopyala', 2000);
-    });
-
-    // Save Settings
-    document.getElementById('settings-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const minBasket = document.getElementById('inp-min-basket').value;
-      const fittingFee = document.getElementById('inp-fitting-fee').value;
-      const btn = document.getElementById('btn-save-settings');
-      btn.textContent = 'Kaydedildi! ✓';
-      setTimeout(() => btn.textContent = 'Ayarları Kaydet', 2000);
-    });
-
-    // Language switcher
-    let currentLang = 'tr';
-    const dict = {
-      en: {
-        backStore: 'Customer Storefront',
-        merchantStatus: 'Nisantasi Boutique (Active)',
-        heroPill: 'SaaS & B2B Integration Platform',
-        heroTitle: 'Prevent Cargo Returns & Double Sales with Doorstep Fitting',
-        heroDesc: 'Your customers try 2-3 sizes in the comfort of their home and keep only what fits. Eliminate double-shipping freight and drive conversion above 78%.',
-        m1Title: 'Doorstep Conversion',
-        m1Sub: '+56% higher than standard e-commerce',
-        m2Title: 'Prevented Return Cost',
-        m2Sub: '274 unnecessary returns prevented',
-        m3Title: 'Total Doorstep Sessions',
-        m3Sub: 'Avg fitting duration: 11.4 mins',
-        m4Title: 'Net Sales Revenue',
-        m4Sub: 'From doorstep fitting orders only',
-        integTitle: 'Integrate in 1 Minute (Shopify / İkas / Ticimax)',
-        integDesc: 'Add a single line of JavaScript to your product page template to enable the Try at Doorstep button.',
-        tableTitle: 'Live Fitting & Session Ticker',
-        tableDesc: 'Real-time doorstep sessions and settlement outcomes on behalf of your store.',
-        rulesTitle: 'Unit Economics & Store Rules',
-        rulesDesc: 'Minimum basket threshold and fitting fee protection against empty returns.',
-        saveSettings: 'Save Settings'
-      },
-      tr: {
-        backStore: 'Müşteri Vitrini',
-        merchantStatus: 'Nişantaşı Butik (Aktif)',
-        heroPill: 'SaaS & B2B Entegrasyon Altyapısı',
-        heroTitle: 'Kapıda Deneme ile İadeleri Önleyin, Satışı Katlayın',
-        heroDesc: 'Müşterileriniz 2-3 bedeni evlerinde dener, sadece uyanı satın alır. Çift yönlü kargo maliyetinden kurtulun, sepet dönüşümünüzü %78\'in üzerine çıkarın.',
-        m1Title: 'Kapıda Satış Dönüşümü',
-        m1Sub: 'Standart e-ticarete göre +%56 daha yüksek',
-        m2Title: 'Önlenen İade Maliyeti',
-        m2Sub: '274 adet gereksiz kargo iadesi önlendi',
-        m3Title: 'Toplam Kapıda Prova',
-        m3Sub: 'Ortalama prova süresi: 11.4 dk',
-        m4Title: 'Net Satış Cirosu',
-        m4Sub: 'Sadece kapıda deneme oturumlarından',
-        integTitle: '1 Dakikada Sitenize Ekleyin (Shopify / İkas / Ticimax)',
-        integDesc: 'Sitenizdeki ürün detay sayfalarına tek bir satır JavaScript kodu ekleyerek "Kapında 2-3 Beden Dene" butonunu aktif edin.',
-        tableTitle: 'Canlı Prova & Seans Akışı',
-        tableDesc: 'Mağazanız adına kapıda gerçekleşen anlık prova oturumları ve karar sonuçları.',
-        rulesTitle: 'Birim İktisat & Mağaza Kuralları',
-        rulesDesc: 'Kapıda deneme maliyetlerini kontrol altında tutmak için sepet alt limiti ve hizmet bedeli koruması.',
-        saveSettings: 'Ayarları Kaydet'
-      }
-    };
-
-    document.getElementById('b2b-lang-toggle').addEventListener('click', () => {
-      currentLang = currentLang === 'tr' ? 'en' : 'tr';
-      const d = dict[currentLang];
-      document.getElementById('txt-back-store').textContent = d.backStore;
-      document.getElementById('txt-merchant-status').textContent = d.merchantStatus;
-      document.getElementById('txt-hero-pill').textContent = d.heroPill;
-      document.getElementById('txt-hero-title').textContent = d.heroTitle;
-      document.getElementById('txt-hero-desc').textContent = d.heroDesc;
-      document.getElementById('m1-title').textContent = d.m1Title;
-      document.getElementById('m1-sub').textContent = d.m1Sub;
-      document.getElementById('m2-title').textContent = d.m2Title;
-      document.getElementById('m2-sub').textContent = d.m2Sub;
-      document.getElementById('m3-title').textContent = d.m3Title;
-      document.getElementById('m3-sub').textContent = d.m3Sub;
-      document.getElementById('m4-title').textContent = d.m4Title;
-      document.getElementById('m4-sub').textContent = d.m4Sub;
-      document.getElementById('txt-integ-title').textContent = d.integTitle;
-      document.getElementById('txt-integ-desc').textContent = d.integDesc;
-      document.getElementById('txt-table-title').textContent = d.tableTitle;
-      document.getElementById('txt-table-desc').textContent = d.tableDesc;
-      document.getElementById('txt-rules-title').textContent = d.rulesTitle;
-      document.getElementById('txt-rules-desc').textContent = d.rulesDesc;
-      document.getElementById('btn-save-settings').textContent = d.saveSettings;
-    });
-  </script>
+<script src="/embed.js" defer></script>
+<script type="module" src="/merchant.js"></script>
+<script type="module" src="/assets/signature.js"></script>
 </body>
 </html>

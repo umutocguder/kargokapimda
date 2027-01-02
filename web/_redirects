@@ -1,2 +1,12 @@
+# The old legal addresses; nothing is sold here, so there is no distance sales contract.
+/legal/kvkk /legal/data-protection 301
+/legal/kvkk.html /legal/data-protection 301
+/legal/privacy /legal/privacy-policy 301
+/legal/privacy.html /legal/privacy-policy 301
+/legal/terms /legal/terms-of-service 301
+/legal/terms.html /legal/terms-of-service 301
+/legal/distance-sales /legal/terms-of-service 301
+/legal/distance-sales.html /legal/terms-of-service 301
 # Hide internal repo files from the public site
 /package.json / 301
+/tests/* / 301
