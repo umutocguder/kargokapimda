@@ -242,11 +242,11 @@ dialog::backdrop { background: rgb(18 11 38 / .78); }
   .hero .actions .btn { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero .second { display: block; animation: leave .7s .25s var(--ease) both; }
-  .hero .shape { animation: arrive .9s .5s var(--ease) both; }
+  .hero .mark .second { display: block; animation: leave .7s .25s var(--ease) both; }
+  .hero .mark .shape { animation: arrive .9s .5s var(--ease) both; }
   @supports (animation-timeline: --story) {
-    .story .second { display: block; animation: leave linear both; animation-timeline: --story; animation-range: entry 70% cover 38%; }
-    .story .shape { animation: arrive linear both; animation-timeline: --story; animation-range: entry 90% cover 46%; }
+    .story .mark .second { display: block; animation: leave linear both; animation-timeline: --story; animation-range: entry 70% cover 38%; }
+    .story .mark .shape { animation: arrive linear both; animation-timeline: --story; animation-range: entry 90% cover 46%; }
   }
   @keyframes leave { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0 0); } }
   @keyframes arrive { from { clip-path: inset(100% -20% 0 -20%); } to { clip-path: inset(-10% -20%); } }
